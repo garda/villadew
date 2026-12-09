@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920, height=1080, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
-<title>Villa Dew · Welcome</title>
+<title>Villa Dew · Guest Book</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap">
 <style>
   :root{
     --gold:#70623F; --ivory:#F7F3EA; --teak:#4A3A28; --terrace:#7C8A5A;
@@ -16,51 +16,66 @@
     --text:"Poppins",-apple-system,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:var(--text);color:var(--ink)}
-  /* stage scales to fill whatever viewport the TV gives us */
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:var(--text);color:var(--ivory)}
   #stage{position:fixed;top:0;left:0;width:1920px;height:1080px;transform-origin:top left;background:var(--ivory)}
-  /* ---- background photo layers (crossfade on GPU opacity only) ---- */
   .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s ease;will-change:opacity}
   .bg.on{opacity:1}
-  .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,42,38,.74) 0%,rgba(43,42,38,.42) 38%,rgba(43,42,38,.08) 70%,transparent 100%)}
-  .scrim-b{position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,42,38,.55) 0%,transparent 34%)}
-  /* ---- top bar ---- */
-  #top{position:absolute;top:54px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:flex-start;z-index:5}
-  #brand img{height:132px;display:block;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
-  #clock{text-align:right;color:var(--ivory);text-shadow:0 1px 6px rgba(0,0,0,.5)}
-  #clock .t{font-family:var(--display);font-size:62px;font-weight:500;line-height:1}
-  #clock .d{font-size:21px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;margin-top:8px}
-  /* ---- main content panel ---- */
-  #view{position:absolute;top:250px;left:76px;right:76px;bottom:188px;z-index:5;color:var(--ivory)}
-  .panel{position:absolute;inset:0;opacity:0;transform:translate3d(0,24px,0);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+  .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,26,22,.80) 0%,rgba(28,26,22,.60) 40%,rgba(28,26,22,.34) 72%,rgba(28,26,22,.26) 100%)}
+  .scrim-b{position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,26,22,.60) 0%,transparent 30%)}
+
+  #top{position:absolute;top:48px;left:76px;right:76px;display:flex;justify-content:space-between;align-items:flex-start;z-index:5}
+  #brand img{height:118px;display:block;filter:drop-shadow(0 2px 10px rgba(0,0,0,.4))}
+  #clock{text-align:right;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  #clock .t{font-family:var(--display);font-size:56px;font-weight:500;line-height:1}
+  #clock .d{font-size:19px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;margin-top:6px}
+
+  #view{position:absolute;top:214px;left:80px;right:80px;bottom:176px;z-index:5}
+  .panel{position:absolute;inset:0;opacity:0;transform:translate3d(0,22px,0);transition:opacity .5s ease,transform .5s ease;pointer-events:none;overflow:hidden}
   .panel.on{opacity:1;transform:translate3d(0,0,0)}
-  .eyebrow{font-size:23px;letter-spacing:.34em;text-transform:uppercase;color:var(--mist);opacity:.9;margin-bottom:18px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-  .title{font-family:var(--display);font-weight:500;font-size:116px;line-height:.98;text-shadow:0 2px 16px rgba(0,0,0,.45)}
-  .title.sm{font-size:92px}
-  .lead{font-weight:300;font-size:34px;line-height:1.5;max-width:1080px;margin-top:26px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
-  .rows{margin-top:40px;display:flex;flex-direction:column;gap:20px;max-width:1120px}
-  .row{display:flex;gap:26px;align-items:baseline}
-  .row .k{font-family:var(--display);font-size:40px;color:var(--mist);min-width:300px;font-weight:500}
-  .row .v{font-size:30px;font-weight:300;line-height:1.35}
-  .cards{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap;max-width:1300px}
-  .card{background:rgba(247,243,234,.12);border:1px solid rgba(247,243,234,.28);border-radius:18px;padding:30px 36px;min-width:300px}
-  .card .ct{font-family:var(--display);font-size:46px;font-weight:500;color:#fff}
-  .card .cs{font-size:25px;font-weight:300;margin-top:10px;line-height:1.4;opacity:.92}
-  .wifi{display:flex;gap:56px;align-items:center;margin-top:36px}
-  .wifi .big{font-family:var(--display);font-size:52px;color:#fff}
-  .wifi .lab{font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);opacity:.85;margin-bottom:6px}
-  .wifi .val{font-family:var(--text);font-size:46px;font-weight:500;color:#fff;letter-spacing:.02em}
-  .note{margin-top:26px;font-size:24px;font-weight:300;opacity:.8;font-style:italic}
-  /* ---- bottom menu ---- */
-  #bar{position:absolute;left:76px;right:76px;bottom:62px;z-index:6;display:flex;gap:16px}
-  .tab{flex:1;padding:22px 20px 20px;border-radius:14px;background:rgba(43,42,38,.42);border:1px solid rgba(247,243,234,.16);
-       backdrop-filter:none;text-align:center;transition:background .3s ease,border-color .3s ease}
-  .tab .tn{font-family:var(--display);font-size:33px;font-weight:500;color:var(--ivory);opacity:.72;transition:opacity .3s}
-  .tab .ti{font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);opacity:.5;margin-top:4px;transition:opacity .3s}
+  .eyebrow{font-size:21px;letter-spacing:.34em;text-transform:uppercase;color:var(--mist);opacity:.92;margin-bottom:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .title{font-family:var(--display);font-weight:500;font-size:88px;line-height:.98;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+  .title.sm{font-size:70px}
+  .lead{font-weight:300;font-size:31px;line-height:1.5;max-width:1000px;margin-top:22px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .quote{font-family:var(--display);font-style:italic;font-size:40px;font-weight:400;margin-top:30px;opacity:.95;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+
+  .cols{display:grid;gap:26px 60px;margin-top:30px}
+  .cols.c2{grid-template-columns:1fr 1fr}
+  .cols.c3{grid-template-columns:1fr 1fr 1fr}
+  .kv .k{font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);opacity:.78;margin-bottom:5px}
+  .kv .v{font-size:26px;font-weight:300;line-height:1.32;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .kv .v b{font-weight:500}
+  .kv .v .big{font-family:var(--display);font-size:34px;font-weight:500;letter-spacing:.01em}
+
+  .wifi{display:inline-flex;gap:60px;background:rgba(247,243,234,.12);border:1px solid rgba(247,243,234,.26);border-radius:16px;padding:24px 40px;margin-top:4px}
+  .wifi .lab{font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--mist);opacity:.8;margin-bottom:4px}
+  .wifi .val{font-family:var(--text);font-size:40px;font-weight:600;letter-spacing:.01em}
+
+  .emerg{margin-top:26px;border-top:1px solid rgba(247,243,234,.22);padding-top:18px;display:flex;gap:48px;align-items:baseline}
+  .emerg .lab{font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);opacity:.8}
+  .emerg .n{font-family:var(--display);font-size:38px;font-weight:600}
+  .emerg .n span{font-family:var(--text);font-size:15px;font-weight:300;letter-spacing:.12em;text-transform:uppercase;opacity:.78;display:block;margin-top:2px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:14px 16px;margin-top:26px;max-width:1500px}
+  .chip{background:rgba(247,243,234,.11);border:1px solid rgba(247,243,234,.24);border-radius:999px;padding:12px 24px;font-size:24px;font-weight:300}
+  .chip b{font-weight:500}
+
+  .lists{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 38px;margin-top:22px}
+  .lists h4{font-family:var(--display);font-size:30px;font-weight:500;margin-bottom:8px;color:#fff}
+  .li{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid rgba(247,243,234,.12)}
+  .li .nm{font-size:22px;font-weight:400;line-height:1.2}
+  .li .nm small{display:block;font-size:16px;font-weight:300;opacity:.8;margin-top:2px;line-height:1.25}
+  .li .t{font-size:16px;letter-spacing:.06em;opacity:.75;white-space:nowrap;padding-top:3px}
+
+  .note{margin-top:22px;font-size:23px;font-weight:300;opacity:.84;font-style:italic;max-width:1200px}
+
+  #bar{position:absolute;left:80px;right:80px;bottom:58px;z-index:6;display:flex;gap:12px}
+  .tab{flex:1;padding:18px 10px 16px;border-radius:12px;background:rgba(28,26,22,.46);border:1px solid rgba(247,243,234,.16);text-align:center;transition:background .3s ease,border-color .3s ease}
+  .tab .tn{font-family:var(--display);font-size:29px;font-weight:500;color:var(--ivory);opacity:.72;transition:opacity .3s}
+  .tab .ti{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);opacity:.5;margin-top:3px;transition:opacity .3s}
   .tab.sel{background:var(--gold);border-color:var(--gold)}
   .tab.sel .tn{opacity:1;color:#fff}
   .tab.sel .ti{opacity:.85;color:#fff}
-  #hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:6;color:var(--ivory);opacity:.5;font-size:19px;letter-spacing:.08em}
+  #hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:6;opacity:.5;font-size:18px;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -82,88 +97,156 @@
 </div>
 
 <script>
-/* ---------- Villa Dew TV guest book ---------- */
 const BASE = "../assets/img/";
-/* WiFi + house details — PLACEHOLDERS until the owner confirms. Edit here. */
-const CONFIG = {
-  wifi:   { ssid: "Villa Dew", pass: "apakabar" },
-  checkout: "11:00",
-  host:   { name: "Your host", contact: "Message us through your booking platform (Airbnb · Booking.com)" }
+/* Villa Dew facts — edit here. (WiFi + booking-platform contact per host.) */
+const CFG = {
+  wifi:{ ssid:"Villa Dew", pass:"apakabar" },
+  checkin:"15:00", checkout:"11:00",
+  email:"ask.villadew@gmail.com"
 };
 
-const IMG = {
-  facade:["cover-facade.webp","g-facade-sunset.webp","detail-garden-glass.webp"],
-  pool:["g-poolside.webp","g-pool-hammock.webp","g-pool-steps.webp","g-terrace-sunset.webp"],
-  rooms:["g-bedroom-teak.webp","g-cabin-sunset.webp","g-bath.webp","g-bath-cactus.webp"],
-  dining:["g-kitchen.webp","g-dining.webp","g-living.webp"],
-  canggu:["g-terrace-sunset.webp","g-cabin-sunset.webp","g-poolside.webp"],
-  help:["g-living.webp","detail-garden-glass.webp"]
-};
-
-/* greeting by time of day */
 function daypart(){
   const h=new Date().getHours();
-  if(h>=5&&h<11) return {hi:"Good morning",sub:"The pool is warmest before the day heats up."};
-  if(h>=11&&h<18) return {hi:"Good afternoon",sub:"Mornings linger here. So can you."};
-  return {hi:"Good evening",sub:"The garden is loveliest after dark."};
+  if(h>=5&&h<11) return "Good morning";
+  if(h>=11&&h<18) return "Good afternoon";
+  return "Good evening";
 }
+const kv=(k,v)=>`<div class="kv"><div class="k">${k}</div><div class="v">${v}</div></div>`;
 
 const SECTIONS = [
-  { id:"welcome", tab:"Welcome", sub:"Villa Dew", imgs:IMG.facade, render(){
-      const d=daypart();
-      return `<div class="eyebrow">${d.hi}</div>
-        <div class="title">Welcome<br>to Villa Dew</div>
-        <div class="lead">A private four-bedroom sanctuary on the green edge of Canggu — teak ceilings, a warm pool and open rice-field views. ${d.sub}</div>`;
+  { tab:"Welcome", sub:"Villa Dew", imgs:["cover-facade.webp","g-facade-sunset.webp","garden-ricefield.webp"], render(){
+      return `<div class="eyebrow">${daypart()} · Welcome home</div>
+        <div class="title">The kettle's on.</div>
+        <div class="lead">Villa Dew takes its name from the quietest hour of a Balinese day — just after sunrise, when the rice terraces still hold the night's dew and Canggu has not yet found its noise. The house is yours: four ensuite king bedrooms, a warm pool, and a small team who look after it all.</div>
+        <div class="quote">Where mornings linger.</div>`;
   }},
-  { id:"villa", tab:"The Villa", sub:"Your home", imgs:IMG.facade, render(){
-      return `<div class="eyebrow">The Villa</div>
-        <div class="title sm">Four bedrooms,<br>one quiet world</div>
-        <div class="lead">A two-storey private pool villa among the rice terraces of Canggu. Four ensuite king bedrooms — one a garden cabin — sleep up to eight, wrapped around a private pool and tropical garden.</div>
-        <div class="cards">
-          <div class="card"><div class="ct">Sleeps 8</div><div class="cs">4 ensuite king bedrooms</div></div>
-          <div class="card"><div class="ct">Private pool</div><div class="cs">Warm, all to yourselves</div></div>
-          <div class="card"><div class="ct">Canggu</div><div class="cs">Rice fields &amp; teak ceilings</div></div>
+
+  { tab:"The Essentials", sub:"First hour", imgs:["g-terrace.webp","g-living.webp"], render(){
+      return `<div class="eyebrow">The Essentials</div>
+        <div class="title sm">Everything you'll ask first</div>
+        <div class="wifi">
+          <div><div class="lab">WiFi Network</div><div class="val">${CFG.wifi.ssid}</div></div>
+          <div><div class="lab">Password</div><div class="val">${CFG.wifi.pass}</div></div>
+        </div>
+        <div class="cols c3">
+          ${kv("Check-in · out", `<span class="big">from ${CFG.checkin} · by ${CFG.checkout}</span><br>Late check-out on request`)}
+          ${kv("Your host", "Message us through your booking<br>platform — Airbnb · Booking.com")}
+          ${kv("Housekeeping", "Daily, mornings. Tell us if you'd<br>rather not be disturbed")}
+          ${kv("Address", "Villa Dew, Canggu (Dalung),<br>Badung, Bali")}
+          ${kv("Email", CFG.email)}
+          ${kv("Drinking water", "The dispenser, not the tap —<br>refilled by the team")}
+        </div>
+        <div class="emerg">
+          <div class="lab">In an<br>emergency</div>
+          <div class="n">112<span>Emergency</span></div>
+          <div class="n">118<span>Ambulance</span></div>
+          <div class="n">110<span>Police</span></div>
+          <div class="n">113<span>Fire</span></div>
+          <div class="kv" style="margin-left:10px"><div class="v" style="font-size:22px">Nearest hospitals: Siloam Denpasar · BIMC Kuta · Kasih Ibu.<br>Call your host first — we'll get you there fastest.</div></div>
         </div>`;
   }},
-  { id:"pool", tab:"Pool & Garden", sub:"Outside", imgs:IMG.pool, render(){
-      return `<div class="eyebrow">Pool &amp; Garden</div>
-        <div class="title sm">The warm pool</div>
-        <div class="lead">The pool sits at the heart of the villa, framed by the garden and terrace. Towels are in your room; loungers and the hammock are yours all day.</div>`;
+
+  { tab:"The House", sub:"How it works", imgs:["g-pool-hammock.webp","g-bedroom-teak.webp","g-kitchen.webp","g-cabin-sunset.webp"], render(){
+      return `<div class="eyebrow">The House</div>
+        <div class="title sm">How things work around here</div>
+        <div class="cols c3">
+          ${kv("The pool", "Cleaned every other morning. No lifeguard, no shallow end — mind little ones, no diving. Pool towels are the striped ones.")}
+          ${kv("Bedrooms & air-con", "<b>23–24°C</b> is the sweet spot. Switch the AC off and close doors when you head out — power is prepaid.")}
+          ${kv("Kitchen", "Hob, oven, fridge, coffee, kettle, filtered-water dispenser. Tap water is <b>not</b> for drinking. Gas hob: turn, hold two seconds, release.")}
+          ${kv("The garden cabin", "The fourth bedroom, across the garden — its own ensuite, AC and key. Close the door at night (geckos, mostly).")}
+          ${kv("Bathrooms & hot water", "Hot water is on electric heaters — give it a moment. The outdoor shower is for after the pool and the beach.")}
+          ${kv("Living room & TVs", "Smart TVs in the living room and every bedroom — Netflix, YouTube. Sign out of your accounts before you leave.")}
+        </div>
+        <div class="quote">Four quiet bedrooms, one warm pool, and nothing on the schedule.</div>`;
   }},
-  { id:"rooms", tab:"Your Rooms", sub:"Inside", imgs:IMG.rooms, render(){
-      return `<div class="eyebrow">Your Rooms</div>
-        <div class="title sm">Teak &amp; calm</div>
-        <div class="lead">Four ensuite king bedrooms, each with air-conditioning and its own bathroom. One is a garden cabin with its own sunset view.</div>`;
+
+  { tab:"House Notes", sub:"Gentle asks", imgs:["detail-garden-glass.webp","g-terrace-sunset.webp"], render(){
+      return `<div class="eyebrow">House Notes</div>
+        <div class="title sm">A few gentle asks</div>
+        <div class="cols c3" style="gap:20px 56px">
+          ${kv("Smoking", "Outdoors only — terrace and garden. Never in the bedrooms.")}
+          ${kv("Quiet hours", "Families next door. Music down from <b>22:00</b>; no parties unless agreed.")}
+          ${kv("Security", "Lock bedroom doors out and at night. The safe is in the master wardrobe.")}
+          ${kv("Power & water", "Short outages happen in storms — lights return on their own. Drink from the dispenser.")}
+          ${kv("Wildlife", "Geckos are good luck and eat the mosquitoes. Keep food covered; coils are in the kitchen drawer.")}
+          ${kv("Rain", "Wet-season rain is hard and brief. Close the sliding doors before you head out.")}
+          ${kv("Pets", "Well-behaved dogs welcome by prior arrangement — off the beds, out of the pool.")}
+          ${kv("Waste", "Bins emptied daily. Refill bottles from the dispenser rather than buying new.")}
+          ${kv("The team", "A small team looks after the house. A smile and a <i>terima kasih</i> go a long way.")}
+        </div>`;
   }},
-  { id:"dining", tab:"Kitchen & Dining", sub:"Gather", imgs:IMG.dining, render(){
-      return `<div class="eyebrow">Kitchen &amp; Dining</div>
-        <div class="title sm">Make yourselves<br>at home</div>
-        <div class="lead">A full kitchen and an open dining space for long breakfasts and slow dinners. Cafés, warungs and the beach are a short ride away in every direction.</div>`;
+
+  { tab:"Services", sub:"Just ask", imgs:["g-dining.webp","g-poolside.webp"], render(){
+      const items=["Airport pick-up / drop-off","Driver for the day","Scooter rental","Bicycles",
+        "Balinese breakfast","Private chef dinner","Grocery run","In-villa massage","Flower bath",
+        "Laundry","Babysitting","Surf lesson","Sunrise yoga","Balinese cooking class",
+        "Temple & rice-terrace day","Uluwatu & Kecak at sunset","Nusa Penida day trip"];
+      return `<div class="eyebrow">Services & Experiences</div>
+        <div class="title sm">Ask, and it's arranged</div>
+        <div class="note" style="margin-top:14px">Everything below is arranged through your host. Prices are in rupiah, settled at the villa. A day's notice where you can, please.</div>
+        <div class="chips">${items.map(i=>`<span class="chip">${i}</span>`).join("")}</div>`;
   }},
-  { id:"help", tab:"WiFi & Help", sub:"Essentials", imgs:IMG.help, render(){
-      return `<div class="eyebrow">WiFi &amp; Help</div>
-        <div class="title sm">Everything you need</div>
-        <div class="wifi">
+
+  { tab:"Out & About", sub:"Canggu", imgs:["g-cabin-sunset.webp","g-terrace-sunset.webp","garden-ricefield.webp"], render(){
+      const row=(n,s,t)=>`<div class="li"><div class="nm">${n}${s?`<small>${s}</small>`:""}</div>${t?`<div class="t">${t}</div>`:""}</div>`;
+      return `<div class="eyebrow">Out & About</div>
+        <div class="title sm">Ten minutes to Finns</div>
+        <div class="lists">
           <div>
-            <div class="lab">Network</div><div class="val">${CONFIG.wifi.ssid}</div>
-            <div class="lab" style="margin-top:18px">Password</div><div class="val">${CONFIG.wifi.pass}</div>
+            <h4>Beaches & sunsets</h4>
+            ${row("Berawa Beach","The closest sand — black sand, surf","10 min")}
+            ${row("Finns Beach Club","Day beds, pool, sunset DJs","10 min")}
+            ${row("Batu Bolong","Beginner surf, beach bars","15 min")}
+            ${row("Echo & Pererenan","Quieter, grilled fish at dusk","15–20 min")}
+            ${row("La Brisa","The prettiest sunset seat","15 min")}
           </div>
+          <div>
+            <h4>Eat & coffee</h4>
+            ${row("Milk & Madu","Reliable, generous, kids welcome")}
+            ${row("Crate / Nüde","The Canggu breakfast; healthy plates")}
+            ${row("Revolver · Satu-Satu","Proper coffee")}
+            ${row("Ulekan / Mason","Balinese & wood-fired, date-night")}
+            ${row("Warung Bu Mi","Point-and-choose nasi campur")}
+          </div>
+          <div>
+            <h4>Day trips</h4>
+            ${row("Tanah Lot","Sea temple at sunset","30 min")}
+            ${row("Taman Ayun & Jatiluwih","Temple + UNESCO terraces","1 h")}
+            ${row("Ubud","Monkey Forest, the art market","1 h 15")}
+            ${row("Uluwatu","Cliff temple, Kecak fire dance","1 h 15")}
+            ${row("Nusa Penida","Fast boat, manta rays, a full day")}
+          </div>
+          <div>
+            <h4>Good to know</h4>
+            ${row("Getting around","Gojek & Grab for bikes, cars, food")}
+            ${row("Money","Cash still matters — bank ATMs (BCA, Mandiri)")}
+            ${row("Sun & water","Reef-safe sunscreen, a hat, more water")}
+            ${row("A few words","Selamat pagi · Terima kasih · Suksma")}
+            ${row("Bali belly","Apotek at Kimia Farma, 5 min — tell your host")}
+          </div>
+        </div>`;
+  }},
+
+  { tab:"Before You Go", sub:"Check-out", imgs:["g-pool-steps.webp","g-poolside.webp"], render(){
+      return `<div class="eyebrow">Before You Go</div>
+        <div class="title sm">Leave the rest to us</div>
+        <div class="cols c2">
+          ${kv("Check-out", `By <b>${CFG.checkout}</b>. Need later? Ask the night before — if nobody arrives that day, it's usually yes.`)}
+          ${kv("Leave it", "Beds, towels, dishes — the team has it. Close the doors, switch off the AC.")}
+          ${kv("Keys", "On the dining table, please.")}
+          ${kv("Forgotten something?", "Message us — we'll find it and send it on.")}
+          ${kv("Airport", "± 40 min in normal traffic, longer at rush hour. Book the transfer with us the day before.")}
+          ${kv("If you loved it", "A short review is the kindest thing you can leave behind — and tag <b>@villadew</b>.")}
         </div>
-        <div class="rows" style="margin-top:34px">
-          <div class="row"><div class="k">Check-out</div><div class="v">By ${CONFIG.checkout} on your last day</div></div>
-          <div class="row"><div class="k">Your host</div><div class="v">${CONFIG.host.contact}</div></div>
-        </div>
-        <div class="note">Anything at all — message us through your booking platform and we'll sort it.</div>`;
+        <div class="quote">Come back when the fields turn gold.</div>`;
   }}
 ];
 
-/* ---------- engine ---------- */
-let cur=0, heroTimer=null, heroIdx=0, bgFlip=false;
-const view=document.getElementById('view');
-const bar=document.getElementById('bar');
+/* engine */
+let cur=0, heroTimer=null, bgFlip=false;
+const view=document.getElementById('view'), bar=document.getElementById('bar');
 const bgA=document.getElementById('bgA'), bgB=document.getElementById('bgB');
 
-/* build panels + tabs once */
 SECTIONS.forEach((s,i)=>{
   const p=document.createElement('div'); p.className='panel'; p.id='p'+i; p.innerHTML=s.render(); view.appendChild(p);
   const t=document.createElement('div'); t.className='tab'; t.id='t'+i;
@@ -171,13 +254,12 @@ SECTIONS.forEach((s,i)=>{
 });
 
 function setHero(src){
-  const url=`url("${BASE}${src}")`;
-  const show=bgFlip?bgA:bgB, hide=bgFlip?bgB:bgA;
+  const url=`url("${BASE}${src}")`, show=bgFlip?bgA:bgB, hide=bgFlip?bgB:bgA;
   show.style.backgroundImage=url; show.classList.add('on'); hide.classList.remove('on'); bgFlip=!bgFlip;
 }
 function startHero(imgs){
-  clearInterval(heroTimer); heroIdx=0; setHero(imgs[0]);
-  if(imgs.length>1) heroTimer=setInterval(()=>{heroIdx=(heroIdx+1)%imgs.length;setHero(imgs[heroIdx]);},7000);
+  clearInterval(heroTimer); let idx=0; setHero(imgs[0]);
+  if(imgs.length>1) heroTimer=setInterval(()=>{idx=(idx+1)%imgs.length;setHero(imgs[idx]);},8000);
 }
 function go(i){
   cur=(i+SECTIONS.length)%SECTIONS.length;
@@ -188,40 +270,31 @@ function go(i){
   startHero(SECTIONS[cur].imgs);
 }
 
-/* remote / keyboard */
 document.addEventListener('keydown',e=>{
   switch(e.keyCode){
-    case 37: go(cur-1); break;                 // Left
-    case 39: go(cur+1); break;                 // Right
-    case 13: case 32: go(cur+1); break;        // OK / Enter → next
-    case 8: case 10009: case 461: go(0); break;// Back → Welcome (Tizen 10009, webOS 461)
-    case 38: case 40: break;                   // Up/Down reserved
+    case 37: go(cur-1); break;
+    case 39: go(cur+1); break;
+    case 13: case 32: go(cur+1); break;
+    case 8: case 10009: case 461: go(0); break;
   }
+  resetIdle();
 });
 
-/* clock */
 function tick(){
   const n=new Date();
-  const hh=String(n.getHours()).padStart(2,'0'), mm=String(n.getMinutes()).padStart(2,'0');
-  document.getElementById('time').textContent=`${hh}:${mm}`;
+  document.getElementById('time').textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
   document.getElementById('date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 }
 tick(); setInterval(tick,15000);
 
-/* idle: drift back to Welcome after 6 min untouched */
 let idle=null;
 function resetIdle(){clearTimeout(idle);idle=setTimeout(()=>go(0),360000);}
-document.addEventListener('keydown',resetIdle);
 
-/* fit stage to the TV viewport */
 function fit(){
   const s=Math.min(innerWidth/1920,innerHeight/1080);
   document.getElementById('stage').style.transform=`scale(${s})`;
-  document.body.style.background="#000";
 }
 addEventListener('resize',fit);
-
-/* boot */
 fit(); go(0); resetIdle();
 </script>
 </body>
