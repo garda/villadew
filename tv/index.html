@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Villa Dew · Welcome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Poppins:wght@300;400;500;600&display=swap">
+<style>
+  :root{
+    --gold:#70623F; --ivory:#F7F3EA; --teak:#4A3A28; --terrace:#7C8A5A;
+    --mist:#E9E4D6; --ink:#2B2A26;
+    --display:"Cormorant Garamond","Times New Roman",serif;
+    --text:"Poppins",-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:var(--text);color:var(--ink)}
+  /* stage scales to fill whatever viewport the TV gives us */
+  #stage{position:fixed;top:0;left:0;width:1920px;height:1080px;transform-origin:top left;background:var(--ivory)}
+  /* ---- background photo layers (crossfade on GPU opacity only) ---- */
+  .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s ease;will-change:opacity}
+  .bg.on{opacity:1}
+  .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,42,38,.74) 0%,rgba(43,42,38,.42) 38%,rgba(43,42,38,.08) 70%,transparent 100%)}
+  .scrim-b{position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,42,38,.55) 0%,transparent 34%)}
+  /* ---- top bar ---- */
+  #top{position:absolute;top:54px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:flex-start;z-index:5}
+  #brand img{height:132px;display:block;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+  #clock{text-align:right;color:var(--ivory);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  #clock .t{font-family:var(--display);font-size:62px;font-weight:500;line-height:1}
+  #clock .d{font-size:21px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;margin-top:8px}
+  /* ---- main content panel ---- */
+  #view{position:absolute;top:250px;left:76px;right:76px;bottom:188px;z-index:5;color:var(--ivory)}
+  .panel{position:absolute;inset:0;opacity:0;transform:translate3d(0,24px,0);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+  .panel.on{opacity:1;transform:translate3d(0,0,0)}
+  .eyebrow{font-size:23px;letter-spacing:.34em;text-transform:uppercase;color:var(--mist);opacity:.9;margin-bottom:18px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .title{font-family:var(--display);font-weight:500;font-size:116px;line-height:.98;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+  .title.sm{font-size:92px}
+  .lead{font-weight:300;font-size:34px;line-height:1.5;max-width:1080px;margin-top:26px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .rows{margin-top:40px;display:flex;flex-direction:column;gap:20px;max-width:1120px}
+  .row{display:flex;gap:26px;align-items:baseline}
+  .row .k{font-family:var(--display);font-size:40px;color:var(--mist);min-width:300px;font-weight:500}
+  .row .v{font-size:30px;font-weight:300;line-height:1.35}
+  .cards{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap;max-width:1300px}
+  .card{background:rgba(247,243,234,.12);border:1px solid rgba(247,243,234,.28);border-radius:18px;padding:30px 36px;min-width:300px}
+  .card .ct{font-family:var(--display);font-size:46px;font-weight:500;color:#fff}
+  .card .cs{font-size:25px;font-weight:300;margin-top:10px;line-height:1.4;opacity:.92}
+  .wifi{display:flex;gap:56px;align-items:center;margin-top:36px}
+  .wifi .big{font-family:var(--display);font-size:52px;color:#fff}
+  .wifi .lab{font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);opacity:.85;margin-bottom:6px}
+  .wifi .val{font-family:var(--text);font-size:46px;font-weight:500;color:#fff;letter-spacing:.02em}
+  .note{margin-top:26px;font-size:24px;font-weight:300;opacity:.8;font-style:italic}
+  /* ---- bottom menu ---- */
+  #bar{position:absolute;left:76px;right:76px;bottom:62px;z-index:6;display:flex;gap:16px}
+  .tab{flex:1;padding:22px 20px 20px;border-radius:14px;background:rgba(43,42,38,.42);border:1px solid rgba(247,243,234,.16);
+       backdrop-filter:none;text-align:center;transition:background .3s ease,border-color .3s ease}
+  .tab .tn{font-family:var(--display);font-size:33px;font-weight:500;color:var(--ivory);opacity:.72;transition:opacity .3s}
+  .tab .ti{font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);opacity:.5;margin-top:4px;transition:opacity .3s}
+  .tab.sel{background:var(--gold);border-color:var(--gold)}
+  .tab.sel .tn{opacity:1;color:#fff}
+  .tab.sel .ti{opacity:.85;color:#fff}
+  #hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:6;color:var(--ivory);opacity:.5;font-size:19px;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bgA" class="bg on"></div>
+  <div id="bgB" class="bg"></div>
+  <div class="scrim"></div>
+  <div class="scrim-b"></div>
+
+  <header id="top">
+    <div id="brand"><img id="logo" src="../assets/logo/villadew-ivory.png" alt="Villa Dew"></div>
+    <div id="clock"><div class="t" id="time">--:--</div><div class="d" id="date"></div></div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav id="bar"></nav>
+  <div id="hint">◀ ▶  browse   ·   turn the TV off any time — this returns on its own</div>
+</div>
+
+<script>
+/* ---------- Villa Dew TV guest book ---------- */
+const BASE = "../assets/img/";
+/* WiFi + house details — PLACEHOLDERS until the owner confirms. Edit here. */
+const CONFIG = {
+  wifi:   { ssid: "Villa Dew", pass: "— ask your host —" },
+  checkout: "11:00",
+  host:   { name: "Your host", whatsapp: "— on your booking —" }
+};
+
+const IMG = {
+  facade:["cover-facade.webp","g-facade-sunset.webp","detail-garden-glass.webp"],
+  pool:["g-poolside.webp","g-pool-hammock.webp","g-pool-steps.webp","g-terrace-sunset.webp"],
+  rooms:["g-bedroom-teak.webp","g-cabin-sunset.webp","g-bath.webp","g-bath-cactus.webp"],
+  dining:["g-kitchen.webp","g-dining.webp","g-living.webp"],
+  canggu:["g-terrace-sunset.webp","g-cabin-sunset.webp","g-poolside.webp"],
+  help:["g-living.webp","detail-garden-glass.webp"]
+};
+
+/* greeting by time of day */
+function daypart(){
+  const h=new Date().getHours();
+  if(h>=5&&h<11) return {hi:"Good morning",sub:"The pool is warmest before the day heats up."};
+  if(h>=11&&h<18) return {hi:"Good afternoon",sub:"Mornings linger here. So can you."};
+  return {hi:"Good evening",sub:"The garden is loveliest after dark."};
+}
+
+const SECTIONS = [
+  { id:"welcome", tab:"Welcome", sub:"Villa Dew", imgs:IMG.facade, render(){
+      const d=daypart();
+      return `<div class="eyebrow">${d.hi}</div>
+        <div class="title">Welcome<br>to Villa Dew</div>
+        <div class="lead">A private four-bedroom sanctuary on the green edge of Canggu — teak ceilings, a warm pool and open rice-field views. ${d.sub}</div>`;
+  }},
+  { id:"villa", tab:"The Villa", sub:"Your home", imgs:IMG.facade, render(){
+      return `<div class="eyebrow">The Villa</div>
+        <div class="title sm">Four bedrooms,<br>one quiet world</div>
+        <div class="lead">A two-storey private pool villa among the rice terraces of Canggu. Four ensuite king bedrooms — one a garden cabin — sleep up to eight, wrapped around a private pool and tropical garden.</div>
+        <div class="cards">
+          <div class="card"><div class="ct">Sleeps 8</div><div class="cs">4 ensuite king bedrooms</div></div>
+          <div class="card"><div class="ct">Private pool</div><div class="cs">Warm, all to yourselves</div></div>
+          <div class="card"><div class="ct">Canggu</div><div class="cs">Rice fields &amp; teak ceilings</div></div>
+        </div>`;
+  }},
+  { id:"pool", tab:"Pool & Garden", sub:"Outside", imgs:IMG.pool, render(){
+      return `<div class="eyebrow">Pool &amp; Garden</div>
+        <div class="title sm">The warm pool</div>
+        <div class="lead">The pool sits at the heart of the villa, framed by the garden and terrace. Towels are in your room; loungers and the hammock are yours all day.</div>`;
+  }},
+  { id:"rooms", tab:"Your Rooms", sub:"Inside", imgs:IMG.rooms, render(){
+      return `<div class="eyebrow">Your Rooms</div>
+        <div class="title sm">Teak &amp; calm</div>
+        <div class="lead">Four ensuite king bedrooms, each with air-conditioning and its own bathroom. One is a garden cabin with its own sunset view.</div>`;
+  }},
+  { id:"dining", tab:"Kitchen & Dining", sub:"Gather", imgs:IMG.dining, render(){
+      return `<div class="eyebrow">Kitchen &amp; Dining</div>
+        <div class="title sm">Make yourselves<br>at home</div>
+        <div class="lead">A full kitchen and an open dining space for long breakfasts and slow dinners. Cafés, warungs and the beach are a short ride away in every direction.</div>`;
+  }},
+  { id:"help", tab:"WiFi & Help", sub:"Essentials", imgs:IMG.help, render(){
+      return `<div class="eyebrow">WiFi &amp; Help</div>
+        <div class="title sm">Everything you need</div>
+        <div class="wifi">
+          <div>
+            <div class="lab">Network</div><div class="val">${CONFIG.wifi.ssid}</div>
+            <div class="lab" style="margin-top:18px">Password</div><div class="val">${CONFIG.wifi.pass}</div>
+          </div>
+        </div>
+        <div class="rows" style="margin-top:34px">
+          <div class="row"><div class="k">Check-out</div><div class="v">By ${CONFIG.checkout} on your last day</div></div>
+          <div class="row"><div class="k">Your host</div><div class="v">${CONFIG.host.whatsapp}</div></div>
+        </div>
+        <div class="note">Anything at all — message your host on WhatsApp and we'll sort it.</div>`;
+  }}
+];
+
+/* ---------- engine ---------- */
+let cur=0, heroTimer=null, heroIdx=0, bgFlip=false;
+const view=document.getElementById('view');
+const bar=document.getElementById('bar');
+const bgA=document.getElementById('bgA'), bgB=document.getElementById('bgB');
+
+/* build panels + tabs once */
+SECTIONS.forEach((s,i)=>{
+  const p=document.createElement('div'); p.className='panel'; p.id='p'+i; p.innerHTML=s.render(); view.appendChild(p);
+  const t=document.createElement('div'); t.className='tab'; t.id='t'+i;
+  t.innerHTML=`<div class="tn">${s.tab}</div><div class="ti">${s.sub}</div>`; bar.appendChild(t);
+});
+
+function setHero(src){
+  const url=`url("${BASE}${src}")`;
+  const show=bgFlip?bgA:bgB, hide=bgFlip?bgB:bgA;
+  show.style.backgroundImage=url; show.classList.add('on'); hide.classList.remove('on'); bgFlip=!bgFlip;
+}
+function startHero(imgs){
+  clearInterval(heroTimer); heroIdx=0; setHero(imgs[0]);
+  if(imgs.length>1) heroTimer=setInterval(()=>{heroIdx=(heroIdx+1)%imgs.length;setHero(imgs[heroIdx]);},7000);
+}
+function go(i){
+  cur=(i+SECTIONS.length)%SECTIONS.length;
+  SECTIONS.forEach((s,k)=>{
+    document.getElementById('p'+k).classList.toggle('on',k===cur);
+    document.getElementById('t'+k).classList.toggle('sel',k===cur);
+  });
+  startHero(SECTIONS[cur].imgs);
+}
+
+/* remote / keyboard */
+document.addEventListener('keydown',e=>{
+  switch(e.keyCode){
+    case 37: go(cur-1); break;                 // Left
+    case 39: go(cur+1); break;                 // Right
+    case 13: case 32: go(cur+1); break;        // OK / Enter → next
+    case 8: case 10009: case 461: go(0); break;// Back → Welcome (Tizen 10009, webOS 461)
+    case 38: case 40: break;                   // Up/Down reserved
+  }
+});
+
+/* clock */
+function tick(){
+  const n=new Date();
+  const hh=String(n.getHours()).padStart(2,'0'), mm=String(n.getMinutes()).padStart(2,'0');
+  document.getElementById('time').textContent=`${hh}:${mm}`;
+  document.getElementById('date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+}
+tick(); setInterval(tick,15000);
+
+/* idle: drift back to Welcome after 6 min untouched */
+let idle=null;
+function resetIdle(){clearTimeout(idle);idle=setTimeout(()=>go(0),360000);}
+document.addEventListener('keydown',resetIdle);
+
+/* fit stage to the TV viewport */
+function fit(){
+  const s=Math.min(innerWidth/1920,innerHeight/1080);
+  document.getElementById('stage').style.transform=`scale(${s})`;
+  document.body.style.background="#000";
+}
+addEventListener('resize',fit);
+
+/* boot */
+fit(); go(0); resetIdle();
+</script>
+</body>
+</html>
