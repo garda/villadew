@@ -7,7 +7,7 @@
 <title>Villa Dew · Guest Book</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600&family=Cairo:wght@300;400;500;600;700&display=swap">
 <style>
   :root{
     --gold:#70623F; --ivory:#F7F3EA; --teak:#4A3A28; --terrace:#7C8A5A;
@@ -29,53 +29,66 @@
   #clock .t{font-family:var(--display);font-size:56px;font-weight:500;line-height:1}
   #clock .d{font-size:19px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;margin-top:6px}
 
-  #view{position:absolute;top:214px;left:80px;right:80px;bottom:176px;z-index:5}
+  #view{position:absolute;top:210px;left:80px;right:80px;bottom:188px;z-index:5}
   .panel{position:absolute;inset:0;opacity:0;transform:translate3d(0,22px,0);transition:opacity .5s ease,transform .5s ease;pointer-events:none;overflow:hidden}
   .panel.on{opacity:1;transform:translate3d(0,0,0)}
   .eyebrow{font-size:21px;letter-spacing:.34em;text-transform:uppercase;color:var(--mist);opacity:.92;margin-bottom:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-  .title{font-family:var(--display);font-weight:500;font-size:88px;line-height:.98;text-shadow:0 2px 16px rgba(0,0,0,.5)}
-  .title.sm{font-size:70px}
-  .lead{font-weight:300;font-size:31px;line-height:1.5;max-width:1000px;margin-top:22px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-  .quote{font-family:var(--display);font-style:italic;font-size:40px;font-weight:400;margin-top:30px;opacity:.95;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .title{font-family:var(--display);font-weight:500;font-size:84px;line-height:1.0;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+  .title.sm{font-size:66px}
+  .lead{font-weight:300;font-size:30px;line-height:1.5;max-width:1040px;margin-top:20px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .quote{font-family:var(--display);font-style:italic;font-size:38px;font-weight:400;margin-top:26px;opacity:.95;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 
-  .cols{display:grid;gap:26px 60px;margin-top:30px}
+  .cols{display:grid;gap:24px 56px;margin-top:26px}
   .cols.c2{grid-template-columns:1fr 1fr}
   .cols.c3{grid-template-columns:1fr 1fr 1fr}
-  .kv .k{font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);opacity:.78;margin-bottom:5px}
-  .kv .v{font-size:26px;font-weight:300;line-height:1.32;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .kv .k{font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);opacity:.78;margin-bottom:5px}
+  .kv .v{font-size:25px;font-weight:300;line-height:1.32;text-shadow:0 1px 8px rgba(0,0,0,.55)}
   .kv .v b{font-weight:500}
   .kv .v .big{font-family:var(--display);font-size:34px;font-weight:500;letter-spacing:.01em}
 
-  .wifi{display:inline-flex;gap:60px;background:rgba(247,243,234,.12);border:1px solid rgba(247,243,234,.26);border-radius:16px;padding:24px 40px;margin-top:4px}
+  .wifi{display:inline-flex;gap:60px;background:rgba(247,243,234,.12);border:1px solid rgba(247,243,234,.26);border-radius:16px;padding:22px 40px;margin-top:2px}
   .wifi .lab{font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--mist);opacity:.8;margin-bottom:4px}
-  .wifi .val{font-family:var(--text);font-size:40px;font-weight:600;letter-spacing:.01em}
+  .wifi .val{font-family:var(--text);font-size:38px;font-weight:600;letter-spacing:.01em}
 
-  .emerg{margin-top:26px;border-top:1px solid rgba(247,243,234,.22);padding-top:18px;display:flex;gap:48px;align-items:baseline}
-  .emerg .lab{font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);opacity:.8}
-  .emerg .n{font-family:var(--display);font-size:38px;font-weight:600}
-  .emerg .n span{font-family:var(--text);font-size:15px;font-weight:300;letter-spacing:.12em;text-transform:uppercase;opacity:.78;display:block;margin-top:2px}
+  .emerg{margin-top:24px;border-top:1px solid rgba(247,243,234,.22);padding-top:16px;display:flex;gap:44px;align-items:baseline}
+  .emerg .lab{font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);opacity:.8;max-width:120px}
+  .emerg .n{font-family:var(--display);font-size:36px;font-weight:600}
+  .emerg .n span{font-family:var(--text);font-size:14px;font-weight:300;letter-spacing:.1em;text-transform:uppercase;opacity:.78;display:block;margin-top:2px}
 
-  .chips{display:flex;flex-wrap:wrap;gap:14px 16px;margin-top:26px;max-width:1500px}
-  .chip{background:rgba(247,243,234,.11);border:1px solid rgba(247,243,234,.24);border-radius:999px;padding:12px 24px;font-size:24px;font-weight:300}
-  .chip b{font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:13px 15px;margin-top:24px;max-width:1540px}
+  .chip{background:rgba(247,243,234,.11);border:1px solid rgba(247,243,234,.24);border-radius:999px;padding:11px 23px;font-size:23px;font-weight:300}
 
-  .lists{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 38px;margin-top:22px}
+  .lists{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 36px;margin-top:20px}
   .lists h4{font-family:var(--display);font-size:30px;font-weight:500;margin-bottom:8px;color:#fff}
-  .li{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid rgba(247,243,234,.12)}
+  .li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid rgba(247,243,234,.12)}
   .li .nm{font-size:22px;font-weight:400;line-height:1.2}
   .li .nm small{display:block;font-size:16px;font-weight:300;opacity:.8;margin-top:2px;line-height:1.25}
-  .li .t{font-size:16px;letter-spacing:.06em;opacity:.75;white-space:nowrap;padding-top:3px}
+  .li .t{font-size:16px;letter-spacing:.05em;opacity:.75;white-space:nowrap;padding-top:3px}
 
-  .note{margin-top:22px;font-size:23px;font-weight:300;opacity:.84;font-style:italic;max-width:1200px}
+  .note{margin-top:20px;font-size:23px;font-weight:300;opacity:.84;font-style:italic;max-width:1300px}
 
-  #bar{position:absolute;left:80px;right:80px;bottom:58px;z-index:6;display:flex;gap:12px}
-  .tab{flex:1;padding:18px 10px 16px;border-radius:12px;background:rgba(28,26,22,.46);border:1px solid rgba(247,243,234,.16);text-align:center;transition:background .3s ease,border-color .3s ease}
-  .tab .tn{font-family:var(--display);font-size:29px;font-weight:500;color:var(--ivory);opacity:.72;transition:opacity .3s}
-  .tab .ti{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);opacity:.5;margin-top:3px;transition:opacity .3s}
+  /* language strip */
+  #langbar{position:absolute;left:80px;right:80px;bottom:130px;z-index:6;display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap}
+  #langbar .ar{font-size:15px;letter-spacing:.2em;opacity:.55;margin-right:4px}
+  #langbar .lg{font-size:19px;opacity:.42;letter-spacing:.03em}
+  #langbar .lg.on{opacity:1;color:#fff;font-weight:500}
+
+  #bar{position:absolute;left:80px;right:80px;bottom:56px;z-index:6;display:flex;gap:10px}
+  .tab{flex:1;padding:16px 8px 14px;border-radius:12px;background:rgba(28,26,22,.46);border:1px solid rgba(247,243,234,.16);text-align:center;transition:background .3s ease,border-color .3s ease}
+  .tab .tn{font-family:var(--display);font-size:27px;font-weight:500;color:var(--ivory);opacity:.72;transition:opacity .3s}
+  .tab .ti{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);opacity:.5;margin-top:3px;transition:opacity .3s}
   .tab.sel{background:var(--gold);border-color:var(--gold)}
   .tab.sel .tn{opacity:1;color:#fff}
   .tab.sel .ti{opacity:.85;color:#fff}
-  #hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:6;opacity:.5;font-size:18px;letter-spacing:.08em}
+  #hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;z-index:6;opacity:.5;font-size:18px;letter-spacing:.06em}
+
+  /* Arabic / RTL */
+  body.ar #view{font-family:"Cairo","Poppins",sans-serif}
+  body.ar .tn,body.ar .ti,body.ar #langbar,body.ar #hint{font-family:"Cairo","Poppins",sans-serif}
+  body.ar .title,body.ar .eyebrow,body.ar .quote,body.ar .lists h4,body.ar .kv .v .big{font-family:"Cairo",serif;font-style:normal}
+  #view[dir="rtl"]{direction:rtl;text-align:right}
+  #view[dir="rtl"] .wifi{direction:ltr}
+  #view[dir="rtl"] .emerg{direction:rtl}
 </style>
 </head>
 <body>
@@ -91,190 +104,457 @@
   </header>
 
   <main id="view"></main>
-
+  <nav id="langbar"></nav>
   <nav id="bar"></nav>
-  <div id="hint">◀ ▶  browse   ·   turn the TV off any time — this returns on its own</div>
+  <div id="hint"></div>
 </div>
 
 <script>
-const BASE = "img/";
-/* Villa Dew facts — edit here. (WiFi + booking-platform contact per host.) */
-const CFG = {
-  wifi:{ ssid:"Villa Dew", pass:"apakabar" },
-  checkin:"15:00", checkout:"11:00",
-  email:"ask.villadew@gmail.com"
+const BASE="img/";
+const HEROES=[
+  ["book-cover.jpg","book-ricefield.jpg","book-pool-loungers.jpg"],
+  ["book-ricefield.jpg","book-living.jpg"],
+  ["book-pool-hammock.jpg","book-bedroom.jpg","book-kitchen.jpg","book-cabin.jpg"],
+  ["book-garden-path.jpg","book-greenery.jpg"],
+  ["book-pool-loungers.jpg","book-living.jpg"],
+  ["book-balcony.jpg","book-pool-loungers.jpg","book-cover.jpg"],
+  ["book-dusk.jpg","book-garden-path.jpg"]
+];
+const LANGS=["en","id","fr","ar","it","nl","ru"];
+const LANGNAMES={en:"English",id:"Bahasa Indonesia",fr:"Français",ar:"العربية",it:"Italiano",nl:"Nederlands",ru:"Русский"};
+
+/* constants shared across languages */
+const WIFI={ssid:"Villa Dew",pass:"apakabar"}, EMAIL="ask.villadew@gmail.com";
+const ADDRV="Villa Dew, Canggu (Dalung),<br>Badung, Bali", CHK="15:00 → 11:00";
+const N0=["Berawa Beach","Finns Beach Club","Batu Bolong","Echo &amp; Pererenan","La Brisa"];
+const N1=["Milk &amp; Madu","Crate / Nüde","Revolver · Satu-Satu","Ulekan / Mason","Warung Bu Mi"];
+const N2=["Tanah Lot","Taman Ayun &amp; Jatiluwih","Ubud","Uluwatu","Nusa Penida"];
+const T0=["10 min","10 min","15 min","15–20 min","15 min"];
+const T2=["30 min","1 h","1 h 15","1 h 15",""];
+const WORDS="Selamat pagi · Terima kasih · Suksma";
+
+const I18N={
+ en:{
+  greet:["Good morning","Good afternoon","Good evening"],
+  nav:["Welcome","The Essentials","The House","House Notes","Services","Out &amp; About","Before You Go"],
+  navSub:["Villa Dew","First hour","How it works","Gentle asks","Just ask","Canggu","Check-out"],
+  hint:"◀ ▶  browse sections   ·   ▲ ▼  change language",
+  w:{eye:"Welcome home",title:"The kettle's on.",quote:"Where mornings linger.",
+     lead:"Villa Dew takes its name from the quietest hour of a Balinese day — just after sunrise, when the rice terraces still hold the night's dew and Canggu has not yet found its noise. The house is yours: four ensuite king bedrooms, a warm pool, and a small team who look after it all."},
+  e:{eye:"The Essentials",title:"Everything you'll ask first",net:"WiFi Network",pass:"Password",
+     chkK:"Check-in · out",chkSub:"Late check-out on request",
+     hostK:"Your host",hostV:"Message us through your booking<br>platform — Airbnb · Booking.com",
+     hkK:"Housekeeping",hkV:"Daily, mornings. Tell us if you'd<br>rather not be disturbed",
+     addrK:"Address",emailK:"Email",waterK:"Drinking water",waterV:"The dispenser, not the tap —<br>refilled by the team",
+     emLab:"In an emergency",emEmergency:"Emergency",emAmbulance:"Ambulance",emPolice:"Police",emFire:"Fire",
+     hosp:"Nearest hospitals: Siloam Denpasar · BIMC Kuta · Kasih Ibu.<br>Call your host first — we'll get you there fastest."},
+  h:{eye:"The House",title:"How things work around here",quote:"Four quiet bedrooms, one warm pool, and nothing on the schedule.",
+     items:[
+      ["The pool","Cleaned every other morning. No lifeguard, no shallow end — mind little ones, no diving. Pool towels are the striped ones."],
+      ["Bedrooms &amp; air-con","<b>23–24°C</b> is the sweet spot. Switch the AC off and close doors when you head out — power is prepaid."],
+      ["Kitchen","Hob, oven, fridge, coffee, kettle, filtered-water dispenser. Tap water is <b>not</b> for drinking. Gas hob: turn, hold two seconds, release."],
+      ["The garden cabin","The fourth bedroom, across the garden — its own ensuite, AC and key. Close the door at night (geckos, mostly)."],
+      ["Bathrooms &amp; hot water","Hot water is on electric heaters — give it a moment. The outdoor shower is for after the pool and the beach."],
+      ["Living room &amp; TVs","Smart TVs in the living room and every bedroom — Netflix, YouTube. Sign out of your accounts before you leave."]]},
+  n:{eye:"House Notes",title:"A few gentle asks",items:[
+      ["Smoking","Outdoors only — terrace and garden. Never in the bedrooms."],
+      ["Quiet hours","Families next door. Music down from <b>22:00</b>; no parties unless agreed."],
+      ["Security","Lock bedroom doors out and at night. The safe is in the master wardrobe."],
+      ["Power &amp; water","Short outages happen in storms — lights return on their own. Drink from the dispenser."],
+      ["Wildlife","Geckos are good luck and eat the mosquitoes. Keep food covered; coils are in the kitchen drawer."],
+      ["Rain","Wet-season rain is hard and brief. Close the sliding doors before you head out."],
+      ["Pets","Well-behaved dogs welcome by prior arrangement — off the beds, out of the pool."],
+      ["Waste","Bins emptied daily. Refill bottles from the dispenser rather than buying new."],
+      ["The team","A small team looks after the house. A smile and a <i>terima kasih</i> go a long way."]]},
+  s:{eye:"Services &amp; Experiences",title:"Ask, and it's arranged",
+     note:"Everything below is arranged through your host. Prices are in rupiah, settled at the villa. A day's notice where you can, please.",
+     items:["Airport pick-up / drop-off","Driver for the day","Scooter rental","Bicycles","Balinese breakfast","Private chef dinner","Grocery run","In-villa massage","Flower bath","Laundry","Babysitting","Surf lesson","Sunrise yoga","Balinese cooking class","Temple &amp; rice-terrace day","Uluwatu &amp; Kecak at sunset","Nusa Penida day trip"]},
+  o:{eye:"Out &amp; About",title:"Ten minutes to Finns",h:["Beaches &amp; sunsets","Eat &amp; coffee","Day trips","Good to know"],
+     s0:["The closest sand — black sand, surf","Day beds, pool, sunset DJs","Beginner surf, beach bars","Quieter, grilled fish at dusk","The prettiest sunset seat"],
+     s1:["Reliable, generous, kids welcome","The Canggu breakfast; healthy plates","Proper coffee","Balinese &amp; wood-fired, date-night","Point-and-choose nasi campur"],
+     s2:["Sea temple at sunset","Temple + UNESCO terraces","Monkey Forest, the art market","Cliff temple, Kecak fire dance","Fast boat, manta rays, a full day"],
+     g:[["Getting around","Gojek &amp; Grab for bikes, cars, food"],["Money","Cash still matters — bank ATMs (BCA, Mandiri)"],["Sun &amp; water","Reef-safe sunscreen, a hat, more water"],["A few words",WORDS],["Bali belly","Apotek at Kimia Farma, 5 min — tell your host"]]},
+  b:{eye:"Before You Go",title:"Leave the rest to us",quote:"Come back when the fields turn gold.",items:[
+      ["Check-out","By <b>11:00</b>. Need later? Ask the night before — if nobody arrives that day, it's usually yes."],
+      ["Leave it","Beds, towels, dishes — the team has it. Close the doors, switch off the AC."],
+      ["Keys","On the dining table, please."],
+      ["Forgotten something?","Message us — we'll find it and send it on."],
+      ["Airport","± 40 min in normal traffic, longer at rush hour. Book the transfer with us the day before."],
+      ["If you loved it","A short review is the kindest thing you can leave behind — and tag <b>@villadew</b>."]]}
+ },
+
+ id:{
+  greet:["Selamat pagi","Selamat siang","Selamat malam"],
+  nav:["Selamat Datang","Hal Penting","Rumah Ini","Catatan Rumah","Layanan","Sekitar Sini","Sebelum Pergi"],
+  navSub:["Villa Dew","Jam pertama","Cara kerjanya","Permintaan","Tinggal minta","Canggu","Check-out"],
+  hint:"◀ ▶  jelajahi bagian   ·   ▲ ▼  ganti bahasa",
+  w:{eye:"Selamat datang di rumah",title:"Teh hangat menanti.",quote:"Tempat pagi berlama-lama.",
+     lead:"Villa Dew mengambil namanya dari saat paling tenang dalam sehari di Bali — tepat setelah matahari terbit, ketika sawah masih menyimpan embun malam dan Canggu belum menemukan keramaiannya. Rumah ini milik Anda: empat kamar king dengan kamar mandi dalam, kolam yang hangat, dan tim kecil yang merawat semuanya."},
+  e:{eye:"Hal Penting",title:"Yang pasti Anda tanyakan",net:"Jaringan WiFi",pass:"Kata sandi",
+     chkK:"Check-in · out",chkSub:"Check-out lambat atas permintaan",
+     hostK:"Tuan rumah Anda",hostV:"Hubungi kami lewat platform<br>pemesanan — Airbnb · Booking.com",
+     hkK:"Pembersihan",hkV:"Setiap pagi. Beri tahu kami jika<br>tak ingin diganggu",
+     addrK:"Alamat",emailK:"Email",waterK:"Air minum",waterV:"Dari dispenser, bukan keran —<br>diisi ulang oleh tim",
+     emLab:"Dalam keadaan darurat",emEmergency:"Darurat",emAmbulance:"Ambulans",emPolice:"Polisi",emFire:"Pemadam",
+     hosp:"Rumah sakit terdekat: Siloam Denpasar · BIMC Kuta · Kasih Ibu.<br>Hubungi tuan rumah dulu — kami bantu paling cepat."},
+  h:{eye:"Rumah Ini",title:"Cara kerja rumah ini",quote:"Empat kamar yang tenang, satu kolam hangat, dan tak ada agenda.",
+     items:[
+      ["Kolam","Dibersihkan tiap pagi berselang. Tanpa penjaga, tanpa area dangkal — awasi anak-anak, dilarang menyelam. Handuk kolam yang bergaris."],
+      ["Kamar &amp; AC","<b>23–24°C</b> paling pas. Matikan AC dan tutup pintu saat keluar — listrik prabayar."],
+      ["Dapur","Kompor, oven, kulkas, kopi, ketel, dispenser air saring. Air keran <b>tidak</b> untuk diminum. Kompor gas: putar, tahan dua detik, lepas."],
+      ["Kabin taman","Kamar keempat, di seberang taman — kamar mandi dalam, AC, dan kunci sendiri. Tutup pintu di malam hari (terutama karena cicak)."],
+      ["Kamar mandi &amp; air panas","Air panas pakai pemanas listrik — tunggu sebentar. Pancuran luar untuk setelah berenang dan dari pantai."],
+      ["Ruang keluarga &amp; TV","Smart TV di ruang keluarga dan tiap kamar — Netflix, YouTube. Keluar dari akun Anda sebelum pergi."]]},
+  n:{eye:"Catatan Rumah",title:"Beberapa permintaan kecil",items:[
+      ["Merokok","Hanya di luar — teras dan taman. Jangan di kamar."],
+      ["Jam tenang","Ada keluarga di sebelah. Kecilkan musik mulai <b>22:00</b>; tanpa pesta kecuali disepakati."],
+      ["Keamanan","Kunci pintu kamar saat keluar dan malam hari. Brankas ada di lemari kamar utama."],
+      ["Listrik &amp; air","Listrik sesekali padam saat badai — lampu menyala sendiri. Minum dari dispenser."],
+      ["Satwa","Cicak membawa keberuntungan dan memakan nyamuk. Tutup makanan; obat nyamuk ada di laci dapur."],
+      ["Hujan","Hujan musim basah deras tapi sebentar. Tutup pintu geser sebelum keluar."],
+      ["Hewan peliharaan","Anjing jinak boleh dengan kesepakatan sebelumnya — tidak di kasur, tidak di kolam."],
+      ["Sampah","Tempat sampah dikosongkan tiap hari. Isi ulang botol dari dispenser daripada beli baru."],
+      ["Tim kami","Tim kecil merawat rumah ini. Senyum dan <i>terima kasih</i> sangat berarti."]]},
+  s:{eye:"Layanan &amp; Pengalaman",title:"Minta saja, kami atur",
+     note:"Semua di bawah ini diatur lewat tuan rumah. Harga dalam rupiah, dibayar di vila. Mohon beri tahu sehari sebelumnya bila bisa.",
+     items:["Jemput / antar bandara","Sopir seharian","Sewa skuter","Sepeda","Sarapan Bali","Makan malam chef pribadi","Belanja kebutuhan","Pijat di vila","Mandi bunga","Cucian","Penjaga anak","Les selancar","Yoga matahari terbit","Kelas masak Bali","Pura &amp; terasering sehari","Uluwatu &amp; Kecak saat senja","Tur sehari Nusa Penida"]},
+  o:{eye:"Sekitar Sini",title:"Sepuluh menit ke Finns",h:["Pantai &amp; matahari terbenam","Makan &amp; kopi","Wisata sehari","Baik diketahui"],
+     s0:["Pasir terdekat — pasir hitam, ombak","Kasur santai, kolam, DJ senja","Selancar pemula, bar pantai","Lebih tenang, ikan bakar saat senja","Tempat terindah menikmati senja"],
+     s1:["Andal, porsi besar, ramah anak","Sarapan khas Canggu; menu sehat","Kopi sungguhan","Masakan Bali &amp; panggang kayu, malam spesial","Nasi campur, tinggal tunjuk-pilih"],
+     s2:["Pura laut saat senja","Pura + terasering UNESCO","Monkey Forest, pasar seni","Pura di tebing, tari api Kecak","Kapal cepat, pari manta, seharian penuh"],
+     g:[["Transportasi","Gojek &amp; Grab untuk motor, mobil, makanan"],["Uang","Tunai masih penting — ATM bank (BCA, Mandiri)"],["Matahari &amp; air","Tabir surya ramah terumbu, topi, banyak air"],["Beberapa kata",WORDS],["Sakit perut Bali","Apotek di Kimia Farma, 5 menit — beri tahu tuan rumah"]]},
+  b:{eye:"Sebelum Pergi",title:"Sisanya serahkan pada kami",quote:"Kembalilah saat sawah menguning.",items:[
+      ["Check-out","Sebelum <b>11:00</b>. Butuh lebih lama? Minta malam sebelumnya — jika tak ada tamu datang hari itu, biasanya boleh."],
+      ["Biarkan saja","Tempat tidur, handuk, piring — biar tim yang urus. Tutup pintu, matikan AC."],
+      ["Kunci","Taruh di meja makan, ya."],
+      ["Ada yang tertinggal?","Hubungi kami — kami cari dan kirimkan."],
+      ["Bandara","± 40 menit saat lalu lintas normal, lebih lama saat jam sibuk. Pesan transfer ke kami sehari sebelumnya."],
+      ["Jika Anda suka","Ulasan singkat adalah hadiah terbaik yang bisa Anda tinggalkan — dan tandai <b>@villadew</b>."]]}
+ },
+
+ fr:{
+  greet:["Bonjour","Bon après-midi","Bonsoir"],
+  nav:["Bienvenue","L'essentiel","La maison","Petites règles","Services","Aux alentours","Avant de partir"],
+  navSub:["Villa Dew","Première heure","Mode d'emploi","Petites règles","Demandez","Canggu","Départ"],
+  hint:"◀ ▶  parcourir les sections   ·   ▲ ▼  changer de langue",
+  w:{eye:"Bienvenue chez vous",title:"L'eau chauffe.",quote:"Là où les matins s'attardent.",
+     lead:"Villa Dew tire son nom de l'heure la plus paisible d'une journée balinaise — juste après le lever du soleil, quand les rizières retiennent encore la rosée de la nuit et que Canggu n'a pas encore trouvé son vacarme. La maison est à vous : quatre chambres king avec salle de bains privative, une piscine tempérée, et une petite équipe qui veille sur tout."},
+  e:{eye:"L'essentiel",title:"Tout ce que vous demanderez",net:"Réseau WiFi",pass:"Mot de passe",
+     chkK:"Arrivée · départ",chkSub:"Départ tardif sur demande",
+     hostK:"Votre hôte",hostV:"Écrivez-nous via votre plateforme<br>de réservation — Airbnb · Booking.com",
+     hkK:"Ménage",hkV:"Chaque matin. Dites-nous si vous<br>préférez ne pas être dérangés",
+     addrK:"Adresse",emailK:"Email",waterK:"Eau potable",waterV:"Le distributeur, pas le robinet —<br>rempli par l'équipe",
+     emLab:"En cas d'urgence",emEmergency:"Urgences",emAmbulance:"Ambulance",emPolice:"Police",emFire:"Pompiers",
+     hosp:"Hôpitaux les plus proches : Siloam Denpasar · BIMC Kuta · Kasih Ibu.<br>Appelez d'abord votre hôte — nous vous y conduirons au plus vite."},
+  h:{eye:"La maison",title:"Comment tout fonctionne ici",quote:"Quatre chambres paisibles, une piscine tempérée, et rien au programme.",
+     items:[
+      ["La piscine","Nettoyée un matin sur deux. Pas de surveillant, pas de petit bain — surveillez les enfants, pas de plongeon. Les serviettes de piscine sont les rayées."],
+      ["Chambres &amp; clim","<b>23–24°C</b>, c'est l'idéal. Éteignez la clim et fermez les portes en sortant — l'électricité est prépayée."],
+      ["Cuisine","Plaque, four, frigo, café, bouilloire, distributeur d'eau filtrée. L'eau du robinet n'est <b>pas</b> potable. Plaque gaz : tournez, tenez deux secondes, relâchez."],
+      ["La cabane du jardin","La quatrième chambre, de l'autre côté du jardin — salle de bains privative, clim et clé. Fermez la porte la nuit (surtout pour les geckos)."],
+      ["Salles de bains &amp; eau chaude","L'eau chaude passe par des chauffe-eau électriques — laissez un instant. La douche extérieure est pour après la piscine et la plage."],
+      ["Salon &amp; télés","Smart TV au salon et dans chaque chambre — Netflix, YouTube. Déconnectez vos comptes avant de partir."]]},
+  n:{eye:"Petites règles",title:"Quelques demandes toutes simples",items:[
+      ["Tabac","Dehors uniquement — terrasse et jardin. Jamais dans les chambres."],
+      ["Heures calmes","Des familles à côté. Musique baissée dès <b>22h00</b> ; pas de fête sauf accord."],
+      ["Sécurité","Verrouillez les chambres en sortant et la nuit. Le coffre est dans l'armoire de la chambre principale."],
+      ["Électricité &amp; eau","De courtes coupures arrivent pendant les orages — la lumière revient seule. Buvez au distributeur."],
+      ["Faune","Les geckos portent chance et mangent les moustiques. Couvrez la nourriture ; les spirales sont dans le tiroir de la cuisine."],
+      ["Pluie","La pluie de saison est forte et brève. Fermez les baies coulissantes avant de sortir."],
+      ["Animaux","Chiens sages bienvenus sur accord préalable — pas sur les lits, pas dans la piscine."],
+      ["Déchets","Poubelles vidées chaque jour. Remplissez vos bouteilles au distributeur plutôt que d'en acheter."],
+      ["L'équipe","Une petite équipe veille sur la maison. Un sourire et un <i>terima kasih</i> font toute la différence."]]},
+  s:{eye:"Services &amp; Expériences",title:"Demandez, c'est arrangé",
+     note:"Tout ci-dessous s'organise via votre hôte. Prix en roupies, réglés à la villa. Un jour de préavis si possible, merci.",
+     items:["Transfert aéroport","Chauffeur à la journée","Location de scooter","Vélos","Petit-déjeuner balinais","Dîner chef privé","Courses alimentaires","Massage à la villa","Bain de fleurs","Blanchisserie","Garde d'enfants","Cours de surf","Yoga au lever du soleil","Cours de cuisine balinaise","Journée temples &amp; rizières","Uluwatu &amp; Kecak au coucher du soleil","Excursion à Nusa Penida"]},
+  o:{eye:"Aux alentours",title:"Dix minutes de Finns",h:["Plages &amp; couchers de soleil","Manger &amp; café","Excursions","Bon à savoir"],
+     s0:["Le sable le plus proche — sable noir, surf","Lits de jour, piscine, DJ au coucher du soleil","Surf débutant, bars de plage","Plus calme, poisson grillé au crépuscule","Le plus joli coin pour le coucher du soleil"],
+     s1:["Fiable, généreux, enfants bienvenus","Le petit-déj de Canggu ; assiettes saines","Du vrai café","Balinais &amp; feu de bois, soirée en amoureux","Nasi campur à composer soi-même"],
+     s2:["Temple sur la mer au coucher du soleil","Temple + rizières UNESCO","Forêt des singes, le marché d'art","Temple sur la falaise, danse du feu Kecak","Bateau rapide, raies manta, une journée entière"],
+     g:[["Se déplacer","Gojek &amp; Grab pour motos, voitures, repas"],["Argent","Le liquide compte encore — distributeurs bancaires (BCA, Mandiri)"],["Soleil &amp; eau","Crème solaire respectueuse des récifs, un chapeau, plus d'eau"],["Quelques mots",WORDS],["Tourista","Pharmacie Kimia Farma, 5 min — prévenez votre hôte"]]},
+  b:{eye:"Avant de partir",title:"Laissez-nous le reste",quote:"Revenez quand les rizières deviennent dorées.",items:[
+      ["Départ","Avant <b>11h00</b>. Besoin de plus ? Demandez la veille au soir — si personne n'arrive ce jour-là, c'est généralement oui."],
+      ["Laissez tout","Lits, serviettes, vaisselle — l'équipe s'en charge. Fermez les portes, éteignez la clim."],
+      ["Les clés","Sur la table de la salle à manger, merci."],
+      ["Un oubli ?","Écrivez-nous — on le retrouve et on vous l'envoie."],
+      ["Aéroport","± 40 min en trafic normal, plus aux heures de pointe. Réservez le transfert avec nous la veille."],
+      ["Si vous avez aimé","Un court avis est le plus beau cadeau à laisser — et taguez <b>@villadew</b>."]]}
+ },
+
+ ar:{
+  dir:"rtl",
+  greet:["صباح الخير","مساء الخير","مساء الخير"],
+  nav:["أهلاً بكم","الأساسيات","البيت","ملاحظات البيت","الخدمات","في الجوار","قبل المغادرة"],
+  navSub:["Villa Dew","الساعة الأولى","كيف يعمل","طلبات بسيطة","اطلبوا فقط","كانغو","المغادرة"],
+  hint:"◀ ▶  تصفّح الأقسام   ·   ▲ ▼  تغيير اللغة",
+  w:{eye:"أهلاً بكم في بيتكم",title:"الشاي جاهز.",quote:"حيث يتمهّل الصباح.",
+     lead:"اسم ڤيلا ديو مستوحى من أهدأ ساعة في يوم بالي — بُعيد شروق الشمس، حين لا تزال مدرّجات الأرز تحتفظ بندى الليل ولم تجد كانغو ضجيجها بعد. البيت لكم: أربع غرف نوم بسرير كبير وحمّام خاص، ومسبح دافئ، وفريق صغير يعتني بكل شيء."},
+  e:{eye:"الأساسيات",title:"كل ما ستسألون عنه أولاً",net:"شبكة WiFi",pass:"كلمة المرور",
+     chkK:"الوصول · المغادرة",chkSub:"مغادرة متأخرة عند الطلب",
+     hostK:"مضيفكم",hostV:"راسلونا عبر منصّة الحجز —<br>Airbnb · Booking.com",
+     hkK:"التنظيف",hkV:"كل صباح. أخبرونا إن كنتم<br>تفضّلون عدم الإزعاج",
+     addrK:"العنوان",emailK:"البريد الإلكتروني",waterK:"مياه الشرب",waterV:"من المبرّد لا من الصنبور —<br>يعيد الفريق تعبئته",
+     emLab:"في حالة الطوارئ",emEmergency:"طوارئ",emAmbulance:"إسعاف",emPolice:"شرطة",emFire:"إطفاء",
+     hosp:"أقرب المستشفيات: Siloam Denpasar · BIMC Kuta · Kasih Ibu.<br>اتصلوا بمضيفكم أولاً — سنوصلكم بأسرع وقت."},
+  h:{eye:"البيت",title:"كيف تسير الأمور هنا",quote:"أربع غرفٍ هادئة، ومسبحٌ دافئ، ولا شيء في الجدول.",
+     items:[
+      ["المسبح","يُنظَّف كل صباحٍ بعد يوم. لا حارس سباحة ولا جزء ضحل — انتبهوا للصغار، ممنوع الغطس. مناشف المسبح هي المخطّطة."],
+      ["الغرف والتكييف","الأنسب <b>23–24°م</b>. أطفئوا المكيّف وأغلقوا الأبواب عند الخروج — الكهرباء مسبقة الدفع."],
+      ["المطبخ","موقد، فرن، ثلاجة، قهوة، غلاية، مبرّد ماء مفلتر. ماء الصنبور <b>غير</b> صالح للشرب. موقد الغاز: أدِر واضغط ثانيتين ثم اترك."],
+      ["كوخ الحديقة","الغرفة الرابعة عبر الحديقة — بحمّامها الخاص وتكييفها ومفتاحها. أغلقوا الباب ليلاً (بسبب الأبراص غالباً)."],
+      ["الحمّامات والماء الساخن","الماء الساخن بسخّانات كهربائية — امهلوه لحظة. الدش الخارجي لِما بعد المسبح والشاطئ."],
+      ["غرفة المعيشة والتلفاز","تلفزيونات ذكية في غرفة المعيشة وكل غرفة نوم — Netflix وYouTube. سجّلوا الخروج من حساباتكم قبل المغادرة."]]},
+  n:{eye:"ملاحظات البيت",title:"بضع طلبات لطيفة",items:[
+      ["التدخين","في الخارج فقط — التراس والحديقة. ممنوع في الغرف."],
+      ["ساعات الهدوء","عائلات في الجوار. اخفضوا الموسيقى من الساعة <b>22:00</b>؛ لا حفلات إلا باتفاق."],
+      ["الأمان","أقفلوا أبواب الغرف عند الخروج وليلاً. الخزنة في خزانة الغرفة الرئيسية."],
+      ["الكهرباء والماء","تحدث انقطاعات قصيرة أثناء العواصف — تعود الكهرباء وحدها. اشربوا من المبرّد."],
+      ["الكائنات","الأبراص فأل خير وتأكل البعوض. غطّوا الطعام؛ لفائف البعوض في درج المطبخ."],
+      ["المطر","مطر الموسم غزير وقصير. أغلقوا الأبواب المنزلقة قبل الخروج."],
+      ["الحيوانات الأليفة","الكلاب المؤدَّبة مرحّبٌ بها باتفاقٍ مسبق — بعيداً عن الأسرّة وخارج المسبح."],
+      ["النفايات","تُفرَّغ السلال يومياً. أعيدوا ملء القوارير من المبرّد بدل شراء جديدة."],
+      ["الفريق","فريقٌ صغير يعتني بالبيت. ابتسامة وكلمة <i>terima kasih</i> تصنعان فرقاً كبيراً."]]},
+  s:{eye:"الخدمات والتجارب",title:"اطلبوا، ونحن نرتّب",
+     note:"كل ما يلي يُرتَّب عبر مضيفكم. الأسعار بالروبية وتُسدَّد في الفيلا. يُرجى الإخطار قبل يومٍ إن أمكن.",
+     items:["توصيل المطار","سائق لليوم","تأجير سكوتر","دراجات هوائية","فطور بالي","عشاء مع طاهٍ خاص","تسوّق البقالة","تدليك في الفيلا","حمّام الزهور","غسيل الملابس","جليسة أطفال","درس ركوب الأمواج","يوغا الشروق","درس طبخ بالي","جولة المعابد ومدرّجات الأرز","أولواتو ورقصة كيتشاك عند الغروب","رحلة نوسا بينيدا"]},
+  o:{eye:"في الجوار",title:"عشر دقائق إلى Finns",h:["الشواطئ والغروب","الطعام والقهوة","رحلات اليوم","جيد أن تعرفوا"],
+     s0:["أقرب رمال — رمال سوداء وأمواج","أسرّة استرخاء، مسبح، دي جي عند الغروب","أمواج للمبتدئين، حانات شاطئية","أهدأ، سمك مشوي عند الغسق","أجمل مكان لمشاهدة الغروب"],
+     s1:["موثوق، كريم الحصص، يرحّب بالأطفال","فطور كانغو؛ أطباق صحية","قهوة حقيقية","مطبخ بالي ومشويات الحطب، لسهرة مميزة","ناسي تشامبور، أشِر واختَر"],
+     s2:["معبد البحر عند الغروب","معبد + مدرّجات اليونسكو","غابة القرود وسوق الفنون","معبد على الجرف ورقصة النار كيتشاك","قارب سريع، أسماك المانتا، يوم كامل"],
+     g:[["التنقّل","Gojek وGrab للدرّاجات والسيارات والطعام"],["المال","النقد مهم — صرّافات البنوك (BCA، Mandiri)"],["الشمس والماء","واقٍ شمسي آمن للشعاب، قبعة، ومزيد من الماء"],["بضع كلمات",WORDS],["مغص بالي","صيدلية Kimia Farma على بُعد 5 دقائق — أخبروا مضيفكم"]]},
+  b:{eye:"قبل المغادرة",title:"اتركوا الباقي علينا",quote:"عودوا حين تصفرّ الحقول.",items:[
+      ["المغادرة","قبل الساعة <b>11:00</b>. تحتاجون وقتاً أطول؟ اطلبوا في الليلة السابقة — إن لم يصل ضيفٌ ذلك اليوم، فالجواب نعم غالباً."],
+      ["اتركوا كل شيء","الأسرّة والمناشف والأطباق — يتكفّل بها الفريق. أغلقوا الأبواب وأطفئوا المكيّف."],
+      ["المفاتيح","على طاولة الطعام، من فضلكم."],
+      ["نسيتم شيئاً؟","راسلونا — سنجده ونرسله إليكم."],
+      ["المطار","± 40 دقيقة في الزحام العادي، وأطول في ساعة الذروة. احجزوا التوصيل معنا قبل يوم."],
+      ["إن أعجبكم المكان","تقييمٌ قصير هو أجمل ما تتركونه — ولا تنسوا الإشارة إلى <b>@villadew</b>."]]}
+ },
+
+ it:{
+  greet:["Buongiorno","Buon pomeriggio","Buonasera"],
+  nav:["Benvenuti","L'essenziale","La casa","Piccole regole","Servizi","Nei dintorni","Prima di partire"],
+  navSub:["Villa Dew","Prima ora","Come funziona","Piccole regole","Basta chiedere","Canggu","Check-out"],
+  hint:"◀ ▶  sfoglia le sezioni   ·   ▲ ▼  cambia lingua",
+  w:{eye:"Benvenuti a casa",title:"L'acqua è sul fuoco.",quote:"Dove i mattini indugiano.",
+     lead:"Villa Dew prende il nome dall'ora più quieta di una giornata balinese — subito dopo l'alba, quando le risaie trattengono ancora la rugiada della notte e Canggu non ha ancora trovato il suo rumore. La casa è vostra: quattro camere king con bagno privato, una piscina tiepida e una piccola squadra che si prende cura di tutto."},
+  e:{eye:"L'essenziale",title:"Tutto ciò che chiederete",net:"Rete WiFi",pass:"Password",
+     chkK:"Check-in · out",chkSub:"Check-out posticipato su richiesta",
+     hostK:"Il vostro host",hostV:"Scriveteci tramite la piattaforma<br>di prenotazione — Airbnb · Booking.com",
+     hkK:"Pulizie",hkV:"Ogni mattina. Ditecelo se preferite<br>non essere disturbati",
+     addrK:"Indirizzo",emailK:"Email",waterK:"Acqua potabile",waterV:"Il dispenser, non il rubinetto —<br>ricaricato dal team",
+     emLab:"In caso di emergenza",emEmergency:"Emergenze",emAmbulance:"Ambulanza",emPolice:"Polizia",emFire:"Pompieri",
+     hosp:"Ospedali più vicini: Siloam Denpasar · BIMC Kuta · Kasih Ibu.<br>Chiamate prima il vostro host — vi porteremo lì il più in fretta possibile."},
+  h:{eye:"La casa",title:"Come funziona qui",quote:"Quattro camere tranquille, una piscina tiepida, e niente in programma.",
+     items:[
+      ["La piscina","Pulita a mattine alterne. Niente bagnino, niente zona bassa — occhio ai più piccoli, vietato tuffarsi. Gli asciugamani da piscina sono quelli a righe."],
+      ["Camere &amp; aria","<b>23–24°C</b> è l'ideale. Spegnete l'aria e chiudete le porte quando uscite — l'elettricità è prepagata."],
+      ["Cucina","Piano cottura, forno, frigo, caffè, bollitore, dispenser d'acqua filtrata. L'acqua del rubinetto <b>non</b> è potabile. Fornello a gas: gira, tieni due secondi, rilascia."],
+      ["Il cabanon del giardino","La quarta camera, dall'altra parte del giardino — bagno privato, aria e chiave propri. Chiudete la porta di notte (soprattutto per i gechi)."],
+      ["Bagni &amp; acqua calda","L'acqua calda è su scaldabagni elettrici — datele un attimo. La doccia esterna è per dopo la piscina e la spiaggia."],
+      ["Soggiorno &amp; TV","Smart TV in soggiorno e in ogni camera — Netflix, YouTube. Disconnettete i vostri account prima di partire."]]},
+  n:{eye:"Piccole regole",title:"Qualche piccola richiesta",items:[
+      ["Fumo","Solo all'aperto — terrazza e giardino. Mai in camera."],
+      ["Orari di quiete","Famiglie accanto. Musica bassa dalle <b>22:00</b>; niente feste salvo accordi."],
+      ["Sicurezza","Chiudete a chiave le camere quando uscite e di notte. La cassaforte è nell'armadio della camera principale."],
+      ["Elettricità &amp; acqua","Durante i temporali capitano brevi blackout — la luce torna da sola. Bevete dal dispenser."],
+      ["Animali","I gechi portano fortuna e mangiano le zanzare. Coprite il cibo; le spirali sono nel cassetto della cucina."],
+      ["Pioggia","La pioggia della stagione umida è forte e breve. Chiudete le porte scorrevoli prima di uscire."],
+      ["Animali domestici","Cani educati benvenuti previo accordo — lontano dai letti, fuori dalla piscina."],
+      ["Rifiuti","Cestini svuotati ogni giorno. Riempite le bottiglie al dispenser invece di comprarne di nuove."],
+      ["Il team","Una piccola squadra cura la casa. Un sorriso e un <i>terima kasih</i> fanno la differenza."]]},
+  s:{eye:"Servizi &amp; Esperienze",title:"Chiedete, e ci pensiamo noi",
+     note:"Tutto qui sotto si organizza tramite il vostro host. Prezzi in rupie, saldati in villa. Un giorno di preavviso se potete, grazie.",
+     items:["Transfer aeroporto","Autista per la giornata","Noleggio scooter","Biciclette","Colazione balinese","Cena con chef privato","Spesa alimentare","Massaggio in villa","Bagno ai fiori","Lavanderia","Babysitting","Lezione di surf","Yoga all'alba","Corso di cucina balinese","Giornata tra templi e risaie","Uluwatu &amp; Kecak al tramonto","Gita a Nusa Penida"]},
+  o:{eye:"Nei dintorni",title:"Dieci minuti da Finns",h:["Spiagge &amp; tramonti","Mangiare &amp; caffè","Gite in giornata","Buono a sapersi"],
+     s0:["La sabbia più vicina — sabbia nera, surf","Lettini, piscina, DJ al tramonto","Surf per principianti, beach bar","Più tranquillo, pesce alla griglia al tramonto","Il posto più bello per il tramonto"],
+     s1:["Affidabile, generoso, bimbi benvenuti","La colazione di Canggu; piatti sani","Caffè come si deve","Balinese &amp; cottura a legna, serata speciale","Nasi campur da indicare e scegliere"],
+     s2:["Tempio sul mare al tramonto","Tempio + terrazze UNESCO","Monkey Forest, il mercato dell'arte","Tempio sulla scogliera, danza del fuoco Kecak","Barca veloce, mante, un'intera giornata"],
+     g:[["Spostarsi","Gojek &amp; Grab per moto, auto, cibo"],["Denaro","I contanti contano ancora — bancomat (BCA, Mandiri)"],["Sole &amp; acqua","Crema solare reef-safe, un cappello, più acqua"],["Qualche parola",WORDS],["Mal di pancia","Farmacia Kimia Farma, 5 min — avvisate il vostro host"]]},
+  b:{eye:"Prima di partire",title:"Al resto pensiamo noi",quote:"Tornate quando i campi si fanno d'oro.",items:[
+      ["Check-out","Entro le <b>11:00</b>. Vi serve più tempo? Chiedete la sera prima — se quel giorno non arriva nessuno, di solito si può."],
+      ["Lasciate pure","Letti, asciugamani, piatti — ci pensa il team. Chiudete le porte, spegnete l'aria."],
+      ["Le chiavi","Sul tavolo da pranzo, grazie."],
+      ["Dimenticato qualcosa?","Scriveteci — lo troviamo e ve lo spediamo."],
+      ["Aeroporto","± 40 min col traffico normale, di più nelle ore di punta. Prenotate il transfer con noi il giorno prima."],
+      ["Se vi è piaciuto","Una breve recensione è il regalo più bello che potete lasciare — e taggate <b>@villadew</b>."]]}
+ },
+
+ nl:{
+  greet:["Goedemorgen","Goedemiddag","Goedenavond"],
+  nav:["Welkom","Het nodige","Het huis","Huisregels","Diensten","In de buurt","Voor vertrek"],
+  navSub:["Villa Dew","Eerste uur","Zo werkt het","Kleine verzoeken","Vraag gerust","Canggu","Uitchecken"],
+  hint:"◀ ▶  secties bladeren   ·   ▲ ▼  taal wijzigen",
+  w:{eye:"Welkom thuis",title:"Het water staat op.",quote:"Waar ochtenden blijven hangen.",
+     lead:"Villa Dew dankt haar naam aan het stilste uur van een Balinese dag — net na zonsopkomst, wanneer de rijstvelden nog de dauw van de nacht vasthouden en Canggu zijn drukte nog niet heeft gevonden. Het huis is van jullie: vier kingbedkamers met eigen badkamer, een warm zwembad en een klein team dat overal voor zorgt."},
+  e:{eye:"Het nodige",title:"Alles wat je gaat vragen",net:"WiFi-netwerk",pass:"Wachtwoord",
+     chkK:"Check-in · uit",chkSub:"Laat uitchecken op aanvraag",
+     hostK:"Je gastheer",hostV:"Bericht ons via je<br>boekingsplatform — Airbnb · Booking.com",
+     hkK:"Schoonmaak",hkV:"Elke ochtend. Zeg het als je liever<br>niet gestoord wordt",
+     addrK:"Adres",emailK:"E-mail",waterK:"Drinkwater",waterV:"De dispenser, niet de kraan —<br>bijgevuld door het team",
+     emLab:"Bij nood",emEmergency:"Noodgeval",emAmbulance:"Ambulance",emPolice:"Politie",emFire:"Brandweer",
+     hosp:"Dichtstbijzijnde ziekenhuizen: Siloam Denpasar · BIMC Kuta · Kasih Ibu.<br>Bel eerst je gastheer — wij brengen je er het snelst."},
+  h:{eye:"Het huis",title:"Hoe alles hier werkt",quote:"Vier rustige slaapkamers, één warm zwembad, en niets op de agenda.",
+     items:[
+      ["Het zwembad","Om de ochtend schoongemaakt. Geen badmeester, geen ondiep deel — let op de kleintjes, niet duiken. De zwembadhanddoeken zijn de gestreepte."],
+      ["Slaapkamers &amp; airco","<b>23–24°C</b> is ideaal. Zet de airco uit en sluit de deuren als je weggaat — stroom is prepaid."],
+      ["Keuken","Kookplaat, oven, koelkast, koffie, waterkoker, gefilterd-waterdispenser. Kraanwater is <b>niet</b> om te drinken. Gaspit: draai, houd twee seconden vast, loslaten."],
+      ["De tuincabine","De vierde slaapkamer, aan de overkant van de tuin — eigen badkamer, airco en sleutel. Sluit 's nachts de deur (vooral vanwege gekko's)."],
+      ["Badkamers &amp; warm water","Warm water loopt via elektrische boilers — geef het even. De buitendouche is voor na het zwembad en het strand."],
+      ["Woonkamer &amp; tv's","Smart-tv's in de woonkamer en elke slaapkamer — Netflix, YouTube. Log uit je accounts voordat je vertrekt."]]},
+  n:{eye:"Huisregels",title:"Een paar vriendelijke verzoeken",items:[
+      ["Roken","Alleen buiten — terras en tuin. Nooit in de slaapkamers."],
+      ["Stille uren","Gezinnen ernaast. Muziek zachter vanaf <b>22:00</b>; geen feesten tenzij afgesproken."],
+      ["Veiligheid","Sluit de slaapkamerdeuren bij vertrek en 's nachts. De kluis zit in de kast van de hoofdslaapkamer."],
+      ["Stroom &amp; water","Bij storm vallen soms kort de lichten uit — ze komen vanzelf terug. Drink uit de dispenser."],
+      ["Dieren","Gekko's brengen geluk en eten de muggen. Dek eten af; muggenspiralen liggen in de keukenla."],
+      ["Regen","Regen in het natte seizoen is hevig en kort. Sluit de schuifdeuren voordat je weggaat."],
+      ["Huisdieren","Brave honden welkom na overleg vooraf — niet op de bedden, niet in het zwembad."],
+      ["Afval","Prullenbakken dagelijks geleegd. Vul flessen bij de dispenser in plaats van nieuwe te kopen."],
+      ["Het team","Een klein team zorgt voor het huis. Een glimlach en een <i>terima kasih</i> doen veel."]]},
+  s:{eye:"Diensten &amp; Ervaringen",title:"Vraag het, en het is geregeld",
+     note:"Alles hieronder regel je via je gastheer. Prijzen in roepia, af te rekenen in de villa. Graag een dag van tevoren laten weten.",
+     items:["Luchthaventransfer","Chauffeur voor de dag","Scooterhuur","Fietsen","Balinees ontbijt","Diner met privéchef","Boodschappen","Massage in de villa","Bloemenbad","Was","Oppas","Surfles","Yoga bij zonsopkomst","Balinese kookles","Dag langs tempels &amp; rijstvelden","Uluwatu &amp; Kecak bij zonsondergang","Dagtrip Nusa Penida"]},
+  o:{eye:"In de buurt",title:"Tien minuten naar Finns",h:["Stranden &amp; zonsondergangen","Eten &amp; koffie","Dagtrips","Goed om te weten"],
+     s0:["Het dichtstbijzijnde strand — zwart zand, surf","Ligbedden, zwembad, sunset-dj's","Surf voor beginners, strandbars","Rustiger, gegrilde vis in de schemering","Het mooiste plekje voor de zonsondergang"],
+     s1:["Betrouwbaar, royaal, kinderen welkom","Het Canggu-ontbijt; gezonde borden","Echte koffie","Balinees &amp; houtvuur, avondje uit","Nasi campur: aanwijzen en kiezen"],
+     s2:["Zeetempel bij zonsondergang","Tempel + UNESCO-terrassen","Monkey Forest, de kunstmarkt","Kliftempel, Kecak-vuurdans","Snelboot, manta's, een hele dag"],
+     g:[["Vervoer","Gojek &amp; Grab voor scooters, auto's, eten"],["Geld","Contant blijft handig — bankautomaten (BCA, Mandiri)"],["Zon &amp; water","Rifveilige zonnebrand, een hoed, meer water"],["Een paar woorden",WORDS],["Bali belly","Apotheek bij Kimia Farma, 5 min — zeg het je gastheer"]]},
+  b:{eye:"Voor vertrek",title:"Laat de rest aan ons over",quote:"Kom terug als de velden goud kleuren.",items:[
+      ["Uitchecken","Vóór <b>11:00</b>. Later nodig? Vraag het de avond ervoor — als er die dag niemand aankomt, kan het meestal."],
+      ["Laat het liggen","Bedden, handdoeken, vaat — het team doet het. Sluit de deuren, zet de airco uit."],
+      ["Sleutels","Op de eettafel, alsjeblieft."],
+      ["Iets vergeten?","Bericht ons — we vinden het en sturen het na."],
+      ["Luchthaven","± 40 min bij normaal verkeer, langer in de spits. Boek de transfer de dag ervoor bij ons."],
+      ["Als het je beviel","Een korte review is het mooiste wat je kunt achterlaten — en tag <b>@villadew</b>."]]}
+ },
+
+ ru:{
+  greet:["Доброе утро","Добрый день","Добрый вечер"],
+  nav:["Добро пожаловать","Главное","Дом","Просьбы","Услуги","Вокруг","Перед отъездом"],
+  navSub:["Villa Dew","Первый час","Как всё устроено","Небольшие просьбы","Просто спросите","Чангу","Выезд"],
+  hint:"◀ ▶  разделы   ·   ▲ ▼  сменить язык",
+  w:{eye:"Добро пожаловать домой",title:"Чайник уже на плите.",quote:"Где утро не спешит.",
+     lead:"Villa Dew берёт своё название от самого тихого часа балийского дня — сразу после рассвета, когда рисовые террасы ещё хранят ночную росу, а Чангу ещё не обрёл свой шум. Дом — ваш: четыре спальни с кроватью king-size и собственными ванными, тёплый бассейн и небольшая команда, которая обо всём заботится."},
+  e:{eye:"Главное",title:"Всё, о чём спросите первым делом",net:"Сеть WiFi",pass:"Пароль",
+     chkK:"Заезд · выезд",chkSub:"Поздний выезд по запросу",
+     hostK:"Ваш хозяин",hostV:"Напишите нам через платформу<br>бронирования — Airbnb · Booking.com",
+     hkK:"Уборка",hkV:"Каждое утро. Скажите, если не<br>хотите, чтобы вас беспокоили",
+     addrK:"Адрес",emailK:"Эл. почта",waterK:"Питьевая вода",waterV:"Кулер, не кран —<br>команда его пополняет",
+     emLab:"При ЧП",emEmergency:"Экстренно",emAmbulance:"Скорая",emPolice:"Полиция",emFire:"Пожарные",
+     hosp:"Ближайшие больницы: Siloam Denpasar · BIMC Kuta · Kasih Ibu.<br>Сначала позвоните хозяину — мы довезём быстрее всего."},
+  h:{eye:"Дом",title:"Как здесь всё устроено",quote:"Четыре тихие спальни, один тёплый бассейн и ничего в расписании.",
+     items:[
+      ["Бассейн","Чистят через утро. Спасателя нет, мелкой части нет — следите за детьми, не нырять. Бассейновые полотенца — полосатые."],
+      ["Спальни и кондиционер","Идеально <b>23–24°C</b>. Уходя, выключайте кондиционер и закрывайте двери — электричество предоплачено."],
+      ["Кухня","Плита, духовка, холодильник, кофе, чайник, кулер с фильтрованной водой. Воду из-под крана <b>не</b> пить. Газовая плита: поверните, держите две секунды, отпустите."],
+      ["Домик в саду","Четвёртая спальня через сад — своя ванная, кондиционер и ключ. На ночь закрывайте дверь (в основном из-за гекконов)."],
+      ["Ванные и горячая вода","Горячая вода на электрических бойлерах — дайте минуту. Уличный душ — после бассейна и пляжа."],
+      ["Гостиная и телевизоры","Смарт-ТВ в гостиной и каждой спальне — Netflix, YouTube. Выйдите из аккаунтов перед отъездом."]]},
+  n:{eye:"Просьбы",title:"Несколько мягких просьб",items:[
+      ["Курение","Только на улице — терраса и сад. Никогда в спальнях."],
+      ["Тихие часы","Рядом семьи. Музыка тише с <b>22:00</b>; вечеринки — только по договорённости."],
+      ["Безопасность","Запирайте спальни при выходе и на ночь. Сейф — в шкафу главной спальни."],
+      ["Электричество и вода","В грозу бывают короткие отключения — свет вернётся сам. Пейте из кулера."],
+      ["Живность","Гекконы приносят удачу и едят комаров. Накрывайте еду; спирали от комаров — в кухонном ящике."],
+      ["Дождь","Дождь в сезон сильный, но короткий. Перед выходом закрывайте раздвижные двери."],
+      ["Питомцы","Воспитанные собаки — по предварительной договорённости; не на кровати и не в бассейн."],
+      ["Мусор","Мусор выносят ежедневно. Наполняйте бутылки из кулера, а не покупайте новые."],
+      ["Команда","За домом ухаживает небольшая команда. Улыбка и «<i>terima kasih</i>» много значат."]]},
+  s:{eye:"Услуги и впечатления",title:"Попросите — всё устроим",
+     note:"Всё ниже устраивается через хозяина. Цены в рупиях, оплата на вилле. По возможности предупредите за день.",
+     items:["Трансфер в аэропорт","Водитель на день","Аренда скутера","Велосипеды","Балийский завтрак","Ужин с личным поваром","Закупка продуктов","Массаж на вилле","Цветочная ванна","Стирка","Няня","Урок сёрфинга","Йога на рассвете","Урок балийской кухни","День храмов и рисовых террас","Улувату и Кечак на закате","Поездка на Нуса-Пениду"]},
+  o:{eye:"Вокруг",title:"Десять минут до Finns",h:["Пляжи и закаты","Еда и кофе","Поездки на день","Полезно знать"],
+     s0:["Ближайший песок — чёрный песок, сёрф","Лежаки, бассейн, диджеи на закате","Сёрф для новичков, пляжные бары","Потише, рыба на гриле в сумерках","Лучшее место для заката"],
+     s1:["Надёжно, щедро, с детьми рады","Завтрак Чангу; полезные блюда","Настоящий кофе","Балийское и на дровах, романтический вечер","Nasi campur — показал и выбрал"],
+     s2:["Морской храм на закате","Храм + террасы ЮНЕСКО","Лес обезьян, рынок искусств","Храм на скале, огненный танец Кечак","Быстрый катер, манты, целый день"],
+     g:[["Транспорт","Gojek и Grab — байки, машины, еда"],["Деньги","Наличные ещё важны — банкоматы (BCA, Mandiri)"],["Солнце и вода","Безопасный для рифов крем, шляпа, больше воды"],["Несколько слов",WORDS],["«Балийский живот»","Аптека Kimia Farma, 5 мин — скажите хозяину"]]},
+  b:{eye:"Перед отъездом",title:"Остальное оставьте нам",quote:"Возвращайтесь, когда поля станут золотыми.",items:[
+      ["Выезд","До <b>11:00</b>. Нужно позже? Спросите накануне вечером — если в тот день никто не заезжает, обычно можно."],
+      ["Оставьте как есть","Кровати, полотенца, посуда — этим займётся команда. Закройте двери, выключите кондиционер."],
+      ["Ключи","Пожалуйста, на обеденный стол."],
+      ["Что-то забыли?","Напишите нам — найдём и отправим вслед."],
+      ["Аэропорт","± 40 мин при обычном трафике, дольше в час пик. Закажите трансфер у нас накануне."],
+      ["Если вам понравилось","Короткий отзыв — лучшее, что можно оставить; и отметьте <b>@villadew</b>."]]}
+ }
 };
 
-function daypart(){
-  const h=new Date().getHours();
-  if(h>=5&&h<11) return "Good morning";
-  if(h>=11&&h<18) return "Good afternoon";
-  return "Good evening";
-}
+/* ---------- engine ---------- */
+let lang="en", cur=0, heroTimer=null, bgFlip=false, idle=null;
+const view=document.getElementById('view'), bar=document.getElementById('bar'),
+      langbar=document.getElementById('langbar'), hintEl=document.getElementById('hint'),
+      bgA=document.getElementById('bgA'), bgB=document.getElementById('bgB');
+
+function dp(){const h=new Date().getHours();return h>=5&&h<11?0:h>=11&&h<18?1:2;}
 const kv=(k,v)=>`<div class="kv"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+const liR=r=>`<div class="li"><div class="nm">${r[0]}${r[1]?`<small>${r[1]}</small>`:""}</div>${r[2]?`<div class="t">${r[2]}</div>`:""}</div>`;
 
-const SECTIONS = [
-  { tab:"Welcome", sub:"Villa Dew", imgs:["book-cover.jpg","book-ricefield.jpg","book-pool-loungers.jpg"], render(){
-      return `<div class="eyebrow">${daypart()} · Welcome home</div>
-        <div class="title">The kettle's on.</div>
-        <div class="lead">Villa Dew takes its name from the quietest hour of a Balinese day — just after sunrise, when the rice terraces still hold the night's dew and Canggu has not yet found its noise. The house is yours: four ensuite king bedrooms, a warm pool, and a small team who look after it all.</div>
-        <div class="quote">Where mornings linger.</div>`;
-  }},
-
-  { tab:"The Essentials", sub:"First hour", imgs:["book-ricefield.jpg","book-living.jpg"], render(){
-      return `<div class="eyebrow">The Essentials</div>
-        <div class="title sm">Everything you'll ask first</div>
-        <div class="wifi">
-          <div><div class="lab">WiFi Network</div><div class="val">${CFG.wifi.ssid}</div></div>
-          <div><div class="lab">Password</div><div class="val">${CFG.wifi.pass}</div></div>
-        </div>
-        <div class="cols c3">
-          ${kv("Check-in · out", `<span class="big">from ${CFG.checkin} · by ${CFG.checkout}</span><br>Late check-out on request`)}
-          ${kv("Your host", "Message us through your booking<br>platform — Airbnb · Booking.com")}
-          ${kv("Housekeeping", "Daily, mornings. Tell us if you'd<br>rather not be disturbed")}
-          ${kv("Address", "Villa Dew, Canggu (Dalung),<br>Badung, Bali")}
-          ${kv("Email", CFG.email)}
-          ${kv("Drinking water", "The dispenser, not the tap —<br>refilled by the team")}
-        </div>
-        <div class="emerg">
-          <div class="lab">In an<br>emergency</div>
-          <div class="n">112<span>Emergency</span></div>
-          <div class="n">118<span>Ambulance</span></div>
-          <div class="n">110<span>Police</span></div>
-          <div class="n">113<span>Fire</span></div>
-          <div class="kv" style="margin-left:10px"><div class="v" style="font-size:22px">Nearest hospitals: Siloam Denpasar · BIMC Kuta · Kasih Ibu.<br>Call your host first — we'll get you there fastest.</div></div>
-        </div>`;
-  }},
-
-  { tab:"The House", sub:"How it works", imgs:["book-pool-hammock.jpg","book-bedroom.jpg","book-kitchen.jpg","book-cabin.jpg"], render(){
-      return `<div class="eyebrow">The House</div>
-        <div class="title sm">How things work around here</div>
-        <div class="cols c3">
-          ${kv("The pool", "Cleaned every other morning. No lifeguard, no shallow end — mind little ones, no diving. Pool towels are the striped ones.")}
-          ${kv("Bedrooms & air-con", "<b>23–24°C</b> is the sweet spot. Switch the AC off and close doors when you head out — power is prepaid.")}
-          ${kv("Kitchen", "Hob, oven, fridge, coffee, kettle, filtered-water dispenser. Tap water is <b>not</b> for drinking. Gas hob: turn, hold two seconds, release.")}
-          ${kv("The garden cabin", "The fourth bedroom, across the garden — its own ensuite, AC and key. Close the door at night (geckos, mostly).")}
-          ${kv("Bathrooms & hot water", "Hot water is on electric heaters — give it a moment. The outdoor shower is for after the pool and the beach.")}
-          ${kv("Living room & TVs", "Smart TVs in the living room and every bedroom — Netflix, YouTube. Sign out of your accounts before you leave.")}
-        </div>
-        <div class="quote">Four quiet bedrooms, one warm pool, and nothing on the schedule.</div>`;
-  }},
-
-  { tab:"House Notes", sub:"Gentle asks", imgs:["book-garden-path.jpg","book-greenery.jpg"], render(){
-      return `<div class="eyebrow">House Notes</div>
-        <div class="title sm">A few gentle asks</div>
-        <div class="cols c3" style="gap:20px 56px">
-          ${kv("Smoking", "Outdoors only — terrace and garden. Never in the bedrooms.")}
-          ${kv("Quiet hours", "Families next door. Music down from <b>22:00</b>; no parties unless agreed.")}
-          ${kv("Security", "Lock bedroom doors out and at night. The safe is in the master wardrobe.")}
-          ${kv("Power & water", "Short outages happen in storms — lights return on their own. Drink from the dispenser.")}
-          ${kv("Wildlife", "Geckos are good luck and eat the mosquitoes. Keep food covered; coils are in the kitchen drawer.")}
-          ${kv("Rain", "Wet-season rain is hard and brief. Close the sliding doors before you head out.")}
-          ${kv("Pets", "Well-behaved dogs welcome by prior arrangement — off the beds, out of the pool.")}
-          ${kv("Waste", "Bins emptied daily. Refill bottles from the dispenser rather than buying new.")}
-          ${kv("The team", "A small team looks after the house. A smile and a <i>terima kasih</i> go a long way.")}
-        </div>`;
-  }},
-
-  { tab:"Services", sub:"Just ask", imgs:["book-pool-loungers.jpg","book-living.jpg"], render(){
-      const items=["Airport pick-up / drop-off","Driver for the day","Scooter rental","Bicycles",
-        "Balinese breakfast","Private chef dinner","Grocery run","In-villa massage","Flower bath",
-        "Laundry","Babysitting","Surf lesson","Sunrise yoga","Balinese cooking class",
-        "Temple & rice-terrace day","Uluwatu & Kecak at sunset","Nusa Penida day trip"];
-      return `<div class="eyebrow">Services & Experiences</div>
-        <div class="title sm">Ask, and it's arranged</div>
-        <div class="note" style="margin-top:14px">Everything below is arranged through your host. Prices are in rupiah, settled at the villa. A day's notice where you can, please.</div>
-        <div class="chips">${items.map(i=>`<span class="chip">${i}</span>`).join("")}</div>`;
-  }},
-
-  { tab:"Out & About", sub:"Canggu", imgs:["book-balcony.jpg","book-pool-loungers.jpg","book-cover.jpg"], render(){
-      const row=(n,s,t)=>`<div class="li"><div class="nm">${n}${s?`<small>${s}</small>`:""}</div>${t?`<div class="t">${t}</div>`:""}</div>`;
-      return `<div class="eyebrow">Out & About</div>
-        <div class="title sm">Ten minutes to Finns</div>
-        <div class="lists">
-          <div>
-            <h4>Beaches & sunsets</h4>
-            ${row("Berawa Beach","The closest sand — black sand, surf","10 min")}
-            ${row("Finns Beach Club","Day beds, pool, sunset DJs","10 min")}
-            ${row("Batu Bolong","Beginner surf, beach bars","15 min")}
-            ${row("Echo & Pererenan","Quieter, grilled fish at dusk","15–20 min")}
-            ${row("La Brisa","The prettiest sunset seat","15 min")}
-          </div>
-          <div>
-            <h4>Eat & coffee</h4>
-            ${row("Milk & Madu","Reliable, generous, kids welcome")}
-            ${row("Crate / Nüde","The Canggu breakfast; healthy plates")}
-            ${row("Revolver · Satu-Satu","Proper coffee")}
-            ${row("Ulekan / Mason","Balinese & wood-fired, date-night")}
-            ${row("Warung Bu Mi","Point-and-choose nasi campur")}
-          </div>
-          <div>
-            <h4>Day trips</h4>
-            ${row("Tanah Lot","Sea temple at sunset","30 min")}
-            ${row("Taman Ayun & Jatiluwih","Temple + UNESCO terraces","1 h")}
-            ${row("Ubud","Monkey Forest, the art market","1 h 15")}
-            ${row("Uluwatu","Cliff temple, Kecak fire dance","1 h 15")}
-            ${row("Nusa Penida","Fast boat, manta rays, a full day")}
-          </div>
-          <div>
-            <h4>Good to know</h4>
-            ${row("Getting around","Gojek & Grab for bikes, cars, food")}
-            ${row("Money","Cash still matters — bank ATMs (BCA, Mandiri)")}
-            ${row("Sun & water","Reef-safe sunscreen, a hat, more water")}
-            ${row("A few words","Selamat pagi · Terima kasih · Suksma")}
-            ${row("Bali belly","Apotek at Kimia Farma, 5 min — tell your host")}
-          </div>
-        </div>`;
-  }},
-
-  { tab:"Before You Go", sub:"Check-out", imgs:["book-dusk.jpg","book-garden-path.jpg"], render(){
-      return `<div class="eyebrow">Before You Go</div>
-        <div class="title sm">Leave the rest to us</div>
-        <div class="cols c2">
-          ${kv("Check-out", `By <b>${CFG.checkout}</b>. Need later? Ask the night before — if nobody arrives that day, it's usually yes.`)}
-          ${kv("Leave it", "Beds, towels, dishes — the team has it. Close the doors, switch off the AC.")}
-          ${kv("Keys", "On the dining table, please.")}
-          ${kv("Forgotten something?", "Message us — we'll find it and send it on.")}
-          ${kv("Airport", "± 40 min in normal traffic, longer at rush hour. Book the transfer with us the day before.")}
-          ${kv("If you loved it", "A short review is the kindest thing you can leave behind — and tag <b>@villadew</b>.")}
-        </div>
-        <div class="quote">Come back when the fields turn gold.</div>`;
-  }}
-];
-
-/* engine */
-let cur=0, heroTimer=null, bgFlip=false;
-const view=document.getElementById('view'), bar=document.getElementById('bar');
-const bgA=document.getElementById('bgA'), bgB=document.getElementById('bgB');
-
-SECTIONS.forEach((s,i)=>{
-  const p=document.createElement('div'); p.className='panel'; p.id='p'+i; p.innerHTML=s.render(); view.appendChild(p);
-  const t=document.createElement('div'); t.className='tab'; t.id='t'+i;
-  t.innerHTML=`<div class="tn">${s.tab}</div><div class="ti">${s.sub}</div>`; bar.appendChild(t);
-});
-
-function setHero(src){
-  const url=`url("${BASE}${src}")`, show=bgFlip?bgA:bgB, hide=bgFlip?bgB:bgA;
-  show.style.backgroundImage=url; show.classList.add('on'); hide.classList.remove('on'); bgFlip=!bgFlip;
+function panelHTML(i,L){
+  if(i===0) return `<div class="eyebrow">${L.greet[dp()]} · ${L.w.eye}</div><div class="title">${L.w.title}</div><div class="lead">${L.w.lead}</div><div class="quote">${L.w.quote}</div>`;
+  if(i===1){const e=L.e;return `<div class="eyebrow">${e.eye}</div><div class="title sm">${e.title}</div>
+    <div class="wifi"><div><div class="lab">${e.net}</div><div class="val">${WIFI.ssid}</div></div><div><div class="lab">${e.pass}</div><div class="val">${WIFI.pass}</div></div></div>
+    <div class="cols c3">
+      ${kv(e.chkK,`<span class="big">${CHK}</span><br>${e.chkSub}`)}
+      ${kv(e.hostK,e.hostV)}
+      ${kv(e.hkK,e.hkV)}
+      ${kv(e.addrK,ADDRV)}
+      ${kv(e.emailK,EMAIL)}
+      ${kv(e.waterK,e.waterV)}
+    </div>
+    <div class="emerg">
+      <div class="lab">${e.emLab}</div>
+      <div class="n">112<span>${e.emEmergency}</span></div>
+      <div class="n">118<span>${e.emAmbulance}</span></div>
+      <div class="n">110<span>${e.emPolice}</span></div>
+      <div class="n">113<span>${e.emFire}</span></div>
+      <div class="kv" style="margin-inline-start:10px"><div class="v" style="font-size:21px">${e.hosp}</div></div>
+    </div>`;}
+  if(i===2) return `<div class="eyebrow">${L.h.eye}</div><div class="title sm">${L.h.title}</div><div class="cols c3">${L.h.items.map(it=>kv(it[0],it[1])).join("")}</div><div class="quote">${L.h.quote}</div>`;
+  if(i===3) return `<div class="eyebrow">${L.n.eye}</div><div class="title sm">${L.n.title}</div><div class="cols c3" style="gap:20px 52px">${L.n.items.map(it=>kv(it[0],it[1])).join("")}</div>`;
+  if(i===4) return `<div class="eyebrow">${L.s.eye}</div><div class="title sm">${L.s.title}</div><div class="note" style="margin-top:14px">${L.s.note}</div><div class="chips">${L.s.items.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`;
+  if(i===5){const o=L.o;
+    const cols=[
+      {h:o.h[0],rows:N0.map((n,j)=>[n,o.s0[j],T0[j]])},
+      {h:o.h[1],rows:N1.map((n,j)=>[n,o.s1[j],""])},
+      {h:o.h[2],rows:N2.map((n,j)=>[n,o.s2[j],T2[j]])},
+      {h:o.h[3],rows:o.g.map(x=>[x[0],x[1],""])}
+    ];
+    return `<div class="eyebrow">${o.eye}</div><div class="title sm">${o.title}</div><div class="lists">${cols.map(c=>`<div><h4>${c.h}</h4>${c.rows.map(liR).join("")}</div>`).join("")}</div>`;}
+  return `<div class="eyebrow">${L.b.eye}</div><div class="title sm">${L.b.title}</div><div class="cols c2">${L.b.items.map(it=>kv(it[0],it[1])).join("")}</div><div class="quote">${L.b.quote}</div>`;
 }
-function startHero(imgs){
-  clearInterval(heroTimer); let idx=0; setHero(imgs[0]);
-  if(imgs.length>1) heroTimer=setInterval(()=>{idx=(idx+1)%imgs.length;setHero(imgs[idx]);},8000);
+
+function build(){
+  const L=I18N[lang];
+  bar.innerHTML=L.nav.map((t,i)=>`<div class="tab" id="t${i}"><div class="tn">${t}</div><div class="ti">${L.navSub[i]}</div></div>`).join("");
+  view.innerHTML=HEROES.map((_,i)=>`<div class="panel" id="p${i}">${panelHTML(i,L)}</div>`).join("");
+  langbar.innerHTML=`<span class="ar">▲ ▼</span>`+LANGS.map(l=>`<span class="lg ${l===lang?'on':''}">${LANGNAMES[l]}</span>`).join("");
+  hintEl.textContent=L.hint;
+  document.body.classList.toggle('ar',lang==='ar');
+  view.dir=L.dir==='rtl'?'rtl':'ltr';
+  applySection();
 }
-function go(i){
-  cur=(i+SECTIONS.length)%SECTIONS.length;
-  SECTIONS.forEach((s,k)=>{
+function applySection(){
+  for(let k=0;k<HEROES.length;k++){
     document.getElementById('p'+k).classList.toggle('on',k===cur);
     document.getElementById('t'+k).classList.toggle('sel',k===cur);
-  });
-  startHero(SECTIONS[cur].imgs);
+  }
+  startHero(HEROES[cur]);
 }
+function setHero(src){
+  const url=`url("${BASE}${src}")`,show=bgFlip?bgA:bgB,hide=bgFlip?bgB:bgA;
+  show.style.backgroundImage=url;show.classList.add('on');hide.classList.remove('on');bgFlip=!bgFlip;
+}
+function startHero(imgs){clearInterval(heroTimer);let i=0;setHero(imgs[0]);if(imgs.length>1)heroTimer=setInterval(()=>{i=(i+1)%imgs.length;setHero(imgs[i]);},8000);}
+function go(i){cur=(i+HEROES.length)%HEROES.length;applySection();}
+function setLang(d){let i=LANGS.indexOf(lang);lang=LANGS[(i+d+LANGS.length)%LANGS.length];build();}
 
 document.addEventListener('keydown',e=>{
   switch(e.keyCode){
     case 37: go(cur-1); break;
     case 39: go(cur+1); break;
     case 13: case 32: go(cur+1); break;
+    case 38: setLang(-1); break;
+    case 40: setLang(1); break;
     case 8: case 10009: case 461: go(0); break;
   }
   resetIdle();
@@ -285,17 +565,11 @@ function tick(){
   document.getElementById('time').textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
   document.getElementById('date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 }
-tick(); setInterval(tick,15000);
-
-let idle=null;
-function resetIdle(){clearTimeout(idle);idle=setTimeout(()=>go(0),360000);}
-
-function fit(){
-  const s=Math.min(innerWidth/1920,innerHeight/1080);
-  document.getElementById('stage').style.transform=`scale(${s})`;
-}
+tick();setInterval(tick,15000);
+function resetIdle(){clearTimeout(idle);idle=setTimeout(()=>{lang='en';cur=0;build();},360000);}
+function fit(){document.getElementById('stage').style.transform=`scale(${Math.min(innerWidth/1920,innerHeight/1080)})`;}
 addEventListener('resize',fit);
-fit(); go(0); resetIdle();
+fit();build();resetIdle();
 </script>
 </body>
 </html>
