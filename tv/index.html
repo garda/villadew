@@ -97,7 +97,7 @@
 </div>
 
 <script>
-const BASE = "../assets/img/";
+const BASE = "img/";
 /* Villa Dew facts — edit here. (WiFi + booking-platform contact per host.) */
 const CFG = {
   wifi:{ ssid:"Villa Dew", pass:"apakabar" },
@@ -114,14 +114,14 @@ function daypart(){
 const kv=(k,v)=>`<div class="kv"><div class="k">${k}</div><div class="v">${v}</div></div>`;
 
 const SECTIONS = [
-  { tab:"Welcome", sub:"Villa Dew", imgs:["cover-facade.webp","g-facade-sunset.webp","garden-ricefield.webp"], render(){
+  { tab:"Welcome", sub:"Villa Dew", imgs:["book-cover.jpg","book-ricefield.jpg","book-pool-loungers.jpg"], render(){
       return `<div class="eyebrow">${daypart()} · Welcome home</div>
         <div class="title">The kettle's on.</div>
         <div class="lead">Villa Dew takes its name from the quietest hour of a Balinese day — just after sunrise, when the rice terraces still hold the night's dew and Canggu has not yet found its noise. The house is yours: four ensuite king bedrooms, a warm pool, and a small team who look after it all.</div>
         <div class="quote">Where mornings linger.</div>`;
   }},
 
-  { tab:"The Essentials", sub:"First hour", imgs:["g-terrace.webp","g-living.webp"], render(){
+  { tab:"The Essentials", sub:"First hour", imgs:["book-ricefield.jpg","book-living.jpg"], render(){
       return `<div class="eyebrow">The Essentials</div>
         <div class="title sm">Everything you'll ask first</div>
         <div class="wifi">
@@ -146,7 +146,7 @@ const SECTIONS = [
         </div>`;
   }},
 
-  { tab:"The House", sub:"How it works", imgs:["g-pool-hammock.webp","g-bedroom-teak.webp","g-kitchen.webp","g-cabin-sunset.webp"], render(){
+  { tab:"The House", sub:"How it works", imgs:["book-pool-hammock.jpg","book-bedroom.jpg","book-kitchen.jpg","book-cabin.jpg"], render(){
       return `<div class="eyebrow">The House</div>
         <div class="title sm">How things work around here</div>
         <div class="cols c3">
@@ -160,7 +160,7 @@ const SECTIONS = [
         <div class="quote">Four quiet bedrooms, one warm pool, and nothing on the schedule.</div>`;
   }},
 
-  { tab:"House Notes", sub:"Gentle asks", imgs:["detail-garden-glass.webp","g-terrace-sunset.webp"], render(){
+  { tab:"House Notes", sub:"Gentle asks", imgs:["book-garden-path.jpg","book-greenery.jpg"], render(){
       return `<div class="eyebrow">House Notes</div>
         <div class="title sm">A few gentle asks</div>
         <div class="cols c3" style="gap:20px 56px">
@@ -176,7 +176,7 @@ const SECTIONS = [
         </div>`;
   }},
 
-  { tab:"Services", sub:"Just ask", imgs:["g-dining.webp","g-poolside.webp"], render(){
+  { tab:"Services", sub:"Just ask", imgs:["book-pool-loungers.jpg","book-living.jpg"], render(){
       const items=["Airport pick-up / drop-off","Driver for the day","Scooter rental","Bicycles",
         "Balinese breakfast","Private chef dinner","Grocery run","In-villa massage","Flower bath",
         "Laundry","Babysitting","Surf lesson","Sunrise yoga","Balinese cooking class",
@@ -187,7 +187,7 @@ const SECTIONS = [
         <div class="chips">${items.map(i=>`<span class="chip">${i}</span>`).join("")}</div>`;
   }},
 
-  { tab:"Out & About", sub:"Canggu", imgs:["g-cabin-sunset.webp","g-terrace-sunset.webp","garden-ricefield.webp"], render(){
+  { tab:"Out & About", sub:"Canggu", imgs:["book-balcony.jpg","book-pool-loungers.jpg","book-cover.jpg"], render(){
       const row=(n,s,t)=>`<div class="li"><div class="nm">${n}${s?`<small>${s}</small>`:""}</div>${t?`<div class="t">${t}</div>`:""}</div>`;
       return `<div class="eyebrow">Out & About</div>
         <div class="title sm">Ten minutes to Finns</div>
@@ -227,7 +227,7 @@ const SECTIONS = [
         </div>`;
   }},
 
-  { tab:"Before You Go", sub:"Check-out", imgs:["g-pool-steps.webp","g-poolside.webp"], render(){
+  { tab:"Before You Go", sub:"Check-out", imgs:["book-dusk.jpg","book-garden-path.jpg"], render(){
       return `<div class="eyebrow">Before You Go</div>
         <div class="title sm">Leave the rest to us</div>
         <div class="cols c2">
